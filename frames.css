@@ -92,3 +92,34 @@ article{animation:none}
  .btn:active,.tabs button:active{transform:scale(.97)}
 }
 @media(prefers-reduced-motion:reduce){article{animation:none}}
+
+/* A single opening flourish on a fresh visit to the cover. */
+@keyframes unfoldCover{
+ from{opacity:0;clip-path:inset(48% 48% round 80px);transform:scale(.94)}
+ 30%{opacity:1}
+ to{opacity:1;clip-path:inset(-8% -8% round 30px);transform:none}
+}
+@keyframes riseStar{
+ 0%{opacity:0;transform:translateY(15vh) rotate(-100deg) scale(.2)}
+ 34%{opacity:1;transform:translateY(12vh) rotate(-45deg) scale(2.3)}
+ 100%{transform:none}
+}
+@keyframes drawRule{from{transform:scaleX(0)}}
+@keyframes softFocus{from{opacity:0;filter:blur(5px);translate:0 8px}}
+@keyframes spark{0%{scale:.2;opacity:0}55%{scale:1.28;opacity:1}100%{scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ .opening article.welcome{animation:unfoldCover .72s cubic-bezier(.65,0,.2,1) backwards}
+ .opening .ornament span{animation:riseStar .94s .13s cubic-bezier(.35,0,.15,1) backwards}
+ .opening .ornament:before,.opening .ornament:after{animation:drawRule .54s .82s var(--ease) backwards}
+ .opening .ornament:before{transform-origin:right}
+ .opening .ornament:after{transform-origin:left}
+ .opening .greeting{animation:softFocus .45s .8s backwards}
+ .opening h1{animation-duration:.97s;animation-delay:.66s}
+ .opening h1:before,.opening h1:after{animation:spark .52s .86s backwards}
+ .opening h1:after{animation-delay:1.32s}
+ .opening .signature,.opening .role,.opening .btn{animation:softFocus .48s 1.15s var(--ease) backwards}
+ .opening .role{animation-delay:1.26s}
+ .opening .btn{animation-delay:1.38s}
+ .opening .btn:focus-visible{animation:none}
+}
+

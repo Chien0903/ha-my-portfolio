@@ -1,4 +1,4 @@
-import {flushSync} from 'react-dom'
+﻿import {flushSync} from 'react-dom'
 import {Frame,Export,Gallery,slots} from './photos'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -50,7 +50,7 @@ function Details({data,close}){
 }
 function Welcome(){
  return <div className="welcome">
- <div className="ornament" aria-hidden="true">✧</div>
+ <div className="ornament" aria-hidden="true"><span>✧</span></div>
  <p className="greeting">Welcome to my</p>
  <h1 aria-label="Portfolio"><span>P</span>ortfolio</h1>
  <p className="signature">Nguyen Thi Ha My</p>
@@ -62,12 +62,14 @@ const pages={home:Home,about:About,portfolio:Portfolio,contact:Contact}
 const route=()=>Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'welcome'
 function App(){
  const [page,setPage]=useState(route)
+ const opening=useRef(page==="welcome")
  const [details,set]=useState(null)
  useEffect(()=>{
   let current=route(), target=current, frame=0, swapped=false
   const layer=document.querySelector('.tide')
   const paths=layer.querySelectorAll('path')
   function update(){
+   opening.current=false
    current=target
    flushSync(()=>{setPage(current);set(null)})
   }
@@ -116,12 +118,13 @@ function App(){
  },[])
  const Page=pages[page]||Welcome
  return <><nav>{page!=='welcome'&&<a className="backCover" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>}{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
- <main><article key={page} className={page}><Page show={(...args)=>set(args)}/></article></main>
+ <main className={opening.current?"opening":""}><article key={page} className={page}><Page show={(...args)=>set(args)}/></article></main>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
  </svg></div>
  {details&&<Details data={details} close={()=>set(null)}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
