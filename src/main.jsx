@@ -1,4 +1,5 @@
-﻿import {Frame,Export,Gallery,slots} from './photos'
+import {flushSync} from 'react-dom'
+import {Frame,Export,Gallery,slots} from './photos'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {copy} from './content'
@@ -21,7 +22,7 @@ function About(){
  return <><h2>About <i>me</i></h2>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>set(i)}>{t}</button>)}</div>
- <div className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}<section dangerouslySetInnerHTML={{__html:format(about[index])}}/></div></>
+ <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}<section dangerouslySetInnerHTML={{__html:format(about[index])}}/></div></>
 }
 function Portfolio({show}){
  const items=['Account Executive|TVH Media','Organic Channel Growth|Snapchat · Baby Boo','Visual Design|Nhật Ký 20 & STV Club','Event Logistics|FPS Freshmen Welcome']
@@ -35,7 +36,16 @@ function Portfolio({show}){
 function Details({data,close}){
  const ref=useRef(null)
  useEffect(()=>{ref.current.showModal()},[])
- return <dialog ref={ref} onClose={close}><button className="close" aria-label="Close" onClick={()=>ref.current.close()}>×</button>
+ function dismiss(){
+  const el=ref.current
+  if(el.classList.contains('leaving'))return
+  el.classList.add('leaving')
+  const end=()=>{if(el.open)el.close()}
+  const exit=el.getAnimations?.().find(a=>a.animationName==='dialogOut')
+  if(exit)exit.finished.then(end,end)
+  else end()
+ }
+ return <dialog ref={ref} onCancel={e=>{e.preventDefault();dismiss()}} onClose={close}><button className="close" aria-label="Close" onClick={dismiss}>×</button>
  <section><h2>{data[0]}</h2>{data[2]!=null&&<Gallery index={data[2]}/>}<div dangerouslySetInnerHTML={{__html:format(data[1])}}/></section></dialog>
 }
 function Welcome(){
@@ -54,13 +64,27 @@ function App(){
  const [page,setPage]=useState(route)
  const [details,set]=useState(null)
  useEffect(()=>{
-  function change(){setPage(route());set(null)}
+  let current=route(), active
+  const order=['welcome',...Object.keys(pages)]
+  function change(){
+   const next=route()
+   const update=()=>{setPage(next);set(null)}
+   const backwards=order.indexOf(next)<order.indexOf(current)
+   current=next
+   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('dialog[open]')){
+    update()
+    return
+   }
+   active?.skipTransition()
+   document.documentElement.classList.toggle('reverse',backwards)
+   active=document.startViewTransition(()=>flushSync(update))
+  }
   window.addEventListener('hashchange',change)
   return ()=>window.removeEventListener('hashchange',change)
  },[])
  const Page=pages[page]||Welcome
  return <><nav>{page!=='welcome'&&<a className="backCover" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>}{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
- <main><article key={page+String(!!details)} className={page}><Page show={(...args)=>set(args)}/></article></main>
+ <main><article key={page} className={page}><Page show={(...args)=>set(args)}/></article></main>
  {details&&<Details data={details} close={()=>set(null)}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
