@@ -52,33 +52,31 @@ nav .backCover{font-size:17px;left:2vw}
 nav:has(.export){padding-left:24px}
 }
 
-/* Page changes preserve the striped background and navigation. */
-@keyframes pageIn{from{opacity:0;transform:translateX(var(--slide,24px)) scale(.985)}}
-@keyframes pageOut{to{opacity:0;transform:translateX(calc(-1 * var(--slide,24px))) scale(.985)}}
-@keyframes lift{from{opacity:0;translate:0 12px}}
-@keyframes glint{0%,100%{opacity:1;scale:1}50%{opacity:.45;scale:.82}}
+
+.tide{position:fixed;inset:74px 0 0;z-index:5}
+.tide svg{width:100%;height:100%;display:block}
+@media(max-width:750px){.tide{top:60px}}
+article{animation:none}
+@keyframes writeTitle{
+ from{clip-path:inset(-40% 140% -40% -40%)}
+ to{clip-path:inset(-40% -40% -40% -40%)}
+}
+@keyframes settle{from{opacity:0;transform:rotate(-11deg) translateY(18px)}}
 @keyframes dialogIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
 @keyframes dialogOut{to{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes shade{from{opacity:0}}
 .close{z-index:2}
 @media(prefers-reduced-motion:no-preference){
- :root{--ease:cubic-bezier(.2,.75,.25,1);--slide:clamp(18px,3vw,44px)}
- :root.reverse{--slide:clamp(-44px,-3vw,-18px)}
- article{animation:pageIn .36s var(--ease)}
- @supports(view-transition-name:sheet){
-  article{view-transition-name:sheet;animation:none}
-  ::view-transition-group(sheet){animation-duration:.38s;animation-timing-function:var(--ease)}
-  ::view-transition-old(sheet){animation:pageOut .2s ease-in both}
-  ::view-transition-new(sheet){animation:pageIn .32s .06s var(--ease) both}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
- }
- .welcome .greeting,.welcome h1,.welcome .signature,.welcome .role,.welcome .btn,.profile,.card,.contact form,.gallery .frame,.cover>div{animation:lift .44s var(--ease) backwards}
- .welcome h1,.card:nth-child(2),.gallery .frame:nth-child(2){animation-delay:.07s}
- .welcome .signature,.card:nth-child(3),.contact form,.gallery .frame:nth-child(3),.cover>div+div{animation-delay:.13s}
- .welcome .role,.card:nth-child(4){animation-delay:.19s}
- .welcome .btn{animation-delay:.25s}
- .welcome h1:before,.welcome h1:after{animation:glint 3.6s ease-in-out infinite}
- .welcome h1:after{animation-delay:-1.8s}
+ :root{--ease:cubic-bezier(.2,.75,.25,1)}
+ .welcome h1{animation:writeTitle 1.05s cubic-bezier(.45,0,.15,1) both}
+ .welcome .signature,.welcome .role,.welcome .btn{animation:shade .5s .48s backwards}
+ .print{animation:settle .65s var(--ease)}
+ .profile{animation:shade .28s ease-out}
+ .card .thumb{transition:transform .36s var(--ease)}
+ .card:has(.row:hover) .thumb{transform:rotate(-3deg) scale(1.04)}
+ .gallery .frame{animation:dialogIn .4s var(--ease) backwards}
+ .gallery .frame:nth-child(2){animation-delay:.06s}
+ .gallery .frame:nth-child(3){animation-delay:.12s}
  dialog[open]{animation:dialogIn .28s var(--ease)}
  dialog[open]::backdrop{animation:shade .22s ease-out}
  dialog.leaving{animation:dialogOut .16s ease-in forwards}

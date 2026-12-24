@@ -64,27 +64,62 @@ function App(){
  const [page,setPage]=useState(route)
  const [details,set]=useState(null)
  useEffect(()=>{
-  let current=route(), active
-  const order=['welcome',...Object.keys(pages)]
+  let current=route(), target=current, frame=0, swapped=false
+  const layer=document.querySelector('.tide')
+  const paths=layer.querySelectorAll('path')
+  function update(){
+   current=target
+   flushSync(()=>{setPage(current);set(null)})
+  }
+  function stop(){
+   cancelAnimationFrame(frame)
+   frame=0
+   layer.hidden=true
+   document.querySelector('main').inert=false
+  }
   function change(){
-   const next=route()
-   const update=()=>{setPage(next);set(null)}
-   const backwards=order.indexOf(next)<order.indexOf(current)
-   current=next
-   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('dialog[open]')){
+   target=route()
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||document.querySelector('dialog[open]')){
+    stop()
     update()
     return
    }
-   active?.skipTransition()
-   document.documentElement.classList.toggle('reverse',backwards)
-   active=document.startViewTransition(()=>flushSync(update))
+   if(frame&&!swapped)return
+   if(current===target)return
+   stop()
+   swapped=false
+   layer.hidden=false
+   document.querySelector('main').inert=true
+   const start=performance.now()
+   const duration=current==='welcome'?800:600
+   function draw(now){
+    const t=Math.min(1,Math.max(0,(now-start)/duration))
+    // Move a curved edge up the screen, switching pages under the opaque fill.
+    const opening=t>=.46
+    const u=opening?(t-.46)/.54:t/.46
+    const y=101-102*(.5-.5*Math.cos(Math.PI*u))
+    const bend=Math.sin(Math.PI*u)
+    paths.forEach((path,i)=>{
+     const v=y+(opening?1:-1)*(2-i)*4*bend
+     const d=18*bend*(opening?-1:1)
+     const edge=opening?-2:102
+     path.setAttribute('d',`M0 ${edge} V${v} C32 ${v-d*1.6} 67 ${v+d} 100 ${v} V${edge}Z`)
+    })
+    if(opening&&!swapped){swapped=true;update()}
+    if(t<1)frame=requestAnimationFrame(draw)
+    else stop()
+   }
+   draw(start)
   }
   window.addEventListener('hashchange',change)
-  return ()=>window.removeEventListener('hashchange',change)
+  return ()=>{stop();window.removeEventListener('hashchange',change)}
  },[])
  const Page=pages[page]||Welcome
  return <><nav>{page!=='welcome'&&<a className="backCover" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>}{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
  <main><article key={page} className={page}><Page show={(...args)=>set(args)}/></article></main>
+ <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+ <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
+ </svg></div>
  {details&&<Details data={details} close={()=>set(null)}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
