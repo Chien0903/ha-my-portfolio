@@ -1,4 +1,4 @@
-import {Frame,Export,Gallery,slots} from './photos'
+﻿import {Frame,Export,Gallery,slots} from './photos'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {copy} from './content'
@@ -38,8 +38,18 @@ function Details({data,close}){
  return <dialog ref={ref} onClose={close}><button className="close" aria-label="Close" onClick={()=>ref.current.close()}>×</button>
  <section><h2>{data[0]}</h2>{data[2]!=null&&<Gallery index={data[2]}/>}<div dangerouslySetInnerHTML={{__html:format(data[1])}}/></section></dialog>
 }
+function Welcome(){
+ return <div className="welcome">
+ <div className="ornament" aria-hidden="true">✧</div>
+ <p className="greeting">Welcome to my</p>
+ <h1 aria-label="Portfolio"><span>P</span>ortfolio</h1>
+ <p className="signature">Nguyen Thi Ha My</p>
+ <p className="role">Account Executive · TVH Media</p>
+ <a className="btn primary" href="#home">Explore my portfolio　↗</a>
+ </div>
+}
 const pages={home:Home,about:About,portfolio:Portfolio,contact:Contact}
-const route=()=>Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
+const route=()=>Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'welcome'
 function App(){
  const [page,setPage]=useState(route)
  const [details,set]=useState(null)
@@ -48,10 +58,11 @@ function App(){
   window.addEventListener('hashchange',change)
   return ()=>window.removeEventListener('hashchange',change)
  },[])
- const Page=pages[page]
- return <><nav>{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
+ const Page=pages[page]||Welcome
+ return <><nav>{page!=='welcome'&&<a className="backCover" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>}{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
  <main><article key={page+String(!!details)} className={page}><Page show={(...args)=>set(args)}/></article></main>
  {details&&<Details data={details} close={()=>set(null)}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 

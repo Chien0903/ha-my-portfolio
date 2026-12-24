@@ -30,3 +30,24 @@
 .gallery{gap:5px}.phone{border-width:3px;border-radius:13px}.sky span:before{font-size:18px}
 }
 @media(max-width:580px){nav{gap:3vw;font-size:13px;padding-right:54px}.export{padding:4px;font-size:10px}}
+@font-face{font-family:Vibes;src:url(data:font/woff2;base64,FONT_DATA) format('woff2');font-display:swap}
+nav .backCover{position:absolute;left:3vw;font:28px Georgia;border:none}
+article.welcome{padding:0;text-align:center}
+.welcome>div.welcome{padding:clamp(28px,6vh,76px) 12px;background:radial-gradient(ellipse at center,#fffcf2 40%,#e1edff 135%)}
+.ornament{display:flex;align-items:center;justify-content:center;gap:15px;font:34px Georgia;color:#749dde;margin-bottom:2vh}
+.ornament:before,.ornament:after{content:'';width:min(13vw,160px);height:1px;background:#a6c1e5}
+.greeting{font:italic clamp(21px,2.5vw,38px) Georgia;color:#507ab6}
+.welcome h1{font:normal min(17vw,24vh,230px)/1.15 'Times New Roman',serif;letter-spacing:-.07em;margin:1vh auto 2vh;text-shadow:0 .025em #dce9fb;padding-right:.12em}
+.welcome h1 span{font:normal 1.18em/.9 Vibes,cursive;letter-spacing:-.05em;color:#618bc7;display:inline-block;transform:translateY(.08em)}
+.welcome h1:before{font-size:.24em;left:-1.3em;top:.2em}
+.welcome h1:after{font-size:.28em;right:-1em;top:2em}
+.signature{font:normal clamp(24px,2.3vw,37px) Georgia;color:#345fa4;letter-spacing:-.035em}
+.role{margin:6px auto 3vh;font-size:14px;color:#435771}
+.welcome .btn{display:inline-block}
+@media(max-width:750px){
+.welcome>div.welcome{padding:8vh 5px}
+.welcome h1{font-size:18vw;margin:3vh auto 4vh}
+.welcome h1:before{left:-.9em}.welcome h1:after{right:-.6em}
+nav .backCover{font-size:17px;left:2vw}
+nav:has(.export){padding-left:24px}
+}
