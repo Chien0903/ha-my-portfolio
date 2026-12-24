@@ -1,0 +1,16 @@
+{
+  "name": "ha-my-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --outfile=app.js && node pack.cjs && node publish.cjs",
+    "dev": "npm run build && esbuild --servedir=."
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
+

@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+ha-my-portfolio/
+app.js
+index.html
+*.zip
+/*.png
+/content.js
+/convert.py
+.env*

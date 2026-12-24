@@ -1,0 +1,32 @@
+﻿.export{position:absolute;right:2vw;font-size:12px;border:1px solid #aec3e1;padding:5px 10px;border-radius:16px}
+.cover,.profile:has(.frame){display:grid;grid-template-columns:32% 1fr;align-items:center;gap:5%}
+.cover{margin:2vh 0 4vh}.cover h1{font-size:clamp(40px,5.1vw,72px)}.cover .intro{font-size:clamp(24px,2.5vw,40px)}
+.cover .lead{font-size:clamp(19px,1.8vw,26px)}.cover .bio{font-size:15px}.home .buttons{margin-bottom:0}
+.print{transform:rotate(-4deg);background:white;padding:12px 12px 36px;box-shadow:0 9px 22px #304b7830,0 0 0 1px #dae0e6;position:relative}
+.print:after{content:'';position:absolute;top:-12px;left:29%;width:42%;height:30px;background:repeating-linear-gradient(90deg,#acc8eaab 0 8px,#d8e7f8aa 8px 16px);transform:rotate(8deg);pointer-events:none}
+.frame{position:relative;overflow:hidden;isolation:isolate;background:#d8e8fa;border-radius:10px;aspect-ratio:4/3}
+.portrait,.poster{aspect-ratio:4/5}.print .frame{border-radius:0}
+.frame img,.sky,.pick{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait img{object-position:center 30%}.gallery img{object-fit:contain;background:#edf3fc}
+.sky{background:linear-gradient(150deg,#c0d6f3,#f5f8ff);display:grid;place-items:center}
+.sky:before,.sky:after{content:'';position:absolute;border-radius:50%;width:134%;height:70%;background:#aec9eb;bottom:-41%;left:-47%;transform:rotate(12deg)}
+.sky:after{left:30%;bottom:-43%;background:#91b3dd;transform:rotate(-20deg)}
+.sky span{font:italic clamp(14px,1.6vw,24px) Georgia;color:#345582;z-index:1}
+.sky span:before{content:'✧';display:block;text-align:center;font:30px Georgia;margin-bottom:5px}
+.pick:hover,.pick:focus-visible{box-shadow:inset 0 0 0 3px #719ada;background:#ffffff22}
+.remove{position:absolute;right:6px;bottom:6px;border-radius:50%;background:#fffcf2;color:#345fa4;width:28px;height:28px;font-size:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2vh 2vw}
+.card{display:flex;align-items:center;gap:1.2vw;border-top:1px solid #afc4df;padding:2vh 0}
+.card .row{border:0;gap:10px;flex:1;flex-wrap:wrap;padding:0!important;font-size:14px}
+.card .row strong{font-size:clamp(21px,2vw,30px)}.card .row div{order:2;width:100%}
+.thumb{width:39%;aspect-ratio:1.12}.thumb .sky span{font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.gallery:empty,.print:empty{display:none}.cover:has(.print:empty){display:block}.gallery{grid-template-columns:repeat(auto-fit,minmax(26%,1fr))}
+.phone{aspect-ratio:9/18;border:5px solid #243451;border-radius:24px}.phone:after{content:'';position:absolute;top:4px;left:33%;width:34%;height:4%;border-radius:16px;background:#243451;pointer-events:none}
+@media(max-width:850px){
+.cover,.profile:has(.frame),.cards{display:block}.print,.profile .portrait{width:130px;margin:0 auto 18px}.print{padding:6px 6px 15px}.print:after{height:16px;top:-6px}
+.cover h1{font-size:8vw}.cover h1 i{display:inline}.cover .bio{font-size:13px}.cover{margin:0 0 18px}.cover .intro{font-size:21px}
+.card{gap:14px;padding:10px 0}.thumb{width:32%}.thumb .sky span,.gallery .sky span{font-size:12px}.card .row{font-size:12px;gap:0}.card .row strong{font-size:19px}
+.gallery{gap:5px}.phone{border-width:3px;border-radius:13px}.sky span:before{font-size:18px}
+}
+@media(max-width:580px){nav{gap:3vw;font-size:13px;padding-right:54px}.export{padding:4px;font-size:10px}}
