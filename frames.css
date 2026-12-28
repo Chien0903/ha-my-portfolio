@@ -281,3 +281,44 @@ article.contact{display:block}
 @media(min-width:1200px){.education ul{gap:3px}.education li{white-space:nowrap}}
 
 
+article.contact{position:relative;padding:26px 5% 42px;background:radial-gradient(#7ba0d22b .8px,transparent 1px) 0 0/12px 12px,var(--paper)}
+article.contact:after{content:"";display:block;height:7px;margin:34px 0 0;background:repeating-linear-gradient(120deg,#6a91cc 0 16px,transparent 16px 26px,#bdd6f8 26px 42px,transparent 42px 52px)}
+.mailHead{display:flex;align-items:center;gap:24px;color:var(--blue);margin-bottom:14px}
+.mailHead span{font:clamp(32px,3.5vw,50px)/1.2 Vibes,cursive;white-space:nowrap}
+.mailHead i{flex:1;border-top:1px dashed #94afd8}
+.postmark{width:clamp(138px,16vw,190px)}
+.contactLayout{padding:0;grid-template-columns:35% 1fr;gap:7%}
+.seal{background:radial-gradient(circle,#fffcf2 0 48%,#b0caec 48.3% 48.6%,#e2efff 49% 68%,#a5c3ea 68.3% 68.6%,transparent 69%);border-radius:50%}
+.seal p:before,.seal p:after{content:'✧';font:26px/1 Georgia;color:#628bc9}
+.contactList{gap:24px}
+.contactCard{width:94%;min-height:86px;padding:16px 22px}
+.channelIcon{color:#345fa4;width:39px;height:39px;padding:8px;flex:none;background:#d6e6fc;border-radius:50%}
+.contactCard:nth-child(2){background:#e3f3ef;border-color:#92c6bb;box-shadow:4px 5px #c5e7dd;outline-color:#a0cfc3}
+.contactCard:nth-child(2) .channelIcon{background:#c5e8de;color:#23695c}
+@media(min-width:801px) and (max-width:1040px){
+ .contactLayout{grid-template-columns:31% 1fr;gap:4%}
+ .contactCard{width:100%;padding:12px;gap:7px;font-size:14px}
+ .contactCard strong{font-size:20px}
+ .channelIcon{width:32px;height:32px;padding:6px}
+}
+@media(max-width:800px){
+ article.contact{padding:18px 6% 24px}
+ .mailHead{gap:8px;margin-bottom:6px}
+ .mailHead span{font-size:clamp(21px,6vw,32px)}
+ .postmark{width:28%}
+ .contactLayout{gap:15px}
+ .contactList{gap:13px}
+ .contactCard{width:100%;min-height:66px;padding:12px 14px;gap:6px}
+ .channelIcon{width:32px;height:32px;padding:6px}
+ .seal p:before,.seal p:after{font-size:14px}
+ .seal p{font-size:min(8vw,5vh)}
+ article.contact:after{margin-top:21px;height:5px}
+}
+@media(max-width:480px){
+ .contactCard{display:grid;grid-template-columns:36px 1fr;gap:3px 8px;font-size:13px}
+ .channelIcon{grid-row:1/3}
+ .contactCard strong{text-align:left}
+ .contactCard>span:last-child[aria-hidden]{display:none}
+ .contactCard span{overflow-wrap:anywhere}
+}
+
