@@ -396,29 +396,16 @@ nav.siteNav{display:grid;grid-template-columns:1fr auto 1fr;gap:0;padding:0 3.5v
 nav.siteNav{position:relative;padding-inline:max(3%,calc((100% - 1100px)/2));box-shadow:0 3px 14px #33538a12;z-index:2}
 .siteLinks a,.siteLinks a:hover{border:none;font-weight:500}
 .siteNav .navCV:not(:hover){background:transparent;border-color:#517ab5}
-[data-style="1"] .siteLinks{gap:3px;border-radius:40px;border:1px solid #b9cfea;background:#eaf2ff;padding:4px}
-[data-style="1"] .siteLinks a{padding:8px clamp(12px,1.6vw,23px);border-radius:40px}
-[data-style="1"] .siteLinks a:hover{background:#d8e6ff}
-[data-style="1"] .siteLinks a.on{background:#345fa4;color:white;box-shadow:0 2px 5px #33528830}
-[data-style="2"] .siteLinks{gap:0}
-[data-style="2"] .siteLinks a{padding:0 clamp(14px,2vw,30px);font:20px Georgia,serif}
-[data-style="2"] .siteLinks a+a{border-left:1px solid #9db9df}
-[data-style="2"] .siteLinks a:is(.on,:hover){text-decoration:underline;text-underline-offset:7px}
-[data-style="2"] .siteLinks a.on{font-style:italic}
-[data-style="2"]:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:repeating-linear-gradient(120deg,#81a6dc 0 14px,transparent 14px 24px,#c3d9f6 24px 38px,transparent 38px 48px)}
-.headerOptions{display:flex;justify-content:center;align-items:center;gap:8px;height:44px;background:#e3eeff}
-.headerOptions button{font-size:14px;border-radius:18px;padding:5px 18px;color:#24497d;background:white}
-.headerOptions [aria-pressed=true]{background:#254b82;color:white}
-.headerOptions~main{height:calc(100dvh - 118px)}
-.headerOptions~.tide{top:118px}
+.siteNav .siteLinks{gap:0}
+.siteNav .siteLinks a{padding:0 clamp(14px,2vw,30px);font:20px Georgia,serif}
+.siteNav .siteLinks a+a{border-left:1px solid #9db9df}
+.siteNav .siteLinks a:is(.on,:hover){text-decoration:underline;text-underline-offset:7px}
+.siteNav .siteLinks a.on{font-style:italic}
+.siteNav:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:repeating-linear-gradient(120deg,#81a6dc 0 14px,transparent 14px 24px,#c3d9f6 24px 38px,transparent 38px 48px)}
 @media(max-width:850px){
- [data-style="2"] .siteLinks a{font-size:17px}
+ .siteNav .siteLinks a{font-size:17px}
 }
 @media(max-width:750px){
- .headerOptions~main{height:calc(100dvh - 104px)}
- .headerOptions~.tide{top:104px}
  nav.siteNav{padding-inline:2vw}
- [data-style="1"] .siteLinks{gap:0;padding:3px}
- [data-style="1"] .siteLinks a{padding:7px clamp(4px,1.65vw,12px);font-size:clamp(11px,3.3vw,14px)}
- [data-style="2"] .siteLinks a{font-size:clamp(12px,3.5vw,17px);padding:0 1.8vw}
+ .siteNav .siteLinks a{font-size:clamp(12px,3.5vw,17px);padding:0 1.8vw}
 }

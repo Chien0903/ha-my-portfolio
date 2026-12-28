@@ -73,20 +73,7 @@ function Welcome(){
 }
 const pages={home:Home,about:About,portfolio:Portfolio,contact:Contact}
 const route=()=>Object.hasOwn(pages,location.hash.slice(1).split('/')[0])?location.hash.slice(1):'welcome'
-function HeaderOptions({styleId,choose}){
- function select(value){
-  const url=new URL(location.href)
-  url.searchParams.set('header',value)
-  history.replaceState(history.state,'',url)
-  choose(value)
- }
- return <div className="headerOptions" role="group" aria-label="Chọn mẫu header">
-  {[1,2].map(n=><button key={n} onClick={()=>select(n)} aria-pressed={styleId===n}>Mẫu {n}</button>)}
- </div>
-}
-const preview=new URLSearchParams(location.search).get('header')
 function App(){
- const [styleId,choose]=useState(preview==='2'?2:1)
  const [path,setPage]=useState(route)
  const page=path.split('/')[0]
  const opening=useRef(page==="welcome")
@@ -148,14 +135,13 @@ function App(){
   return ()=>{stop();window.removeEventListener('hashchange',change)}
  },[])
  const Page=pages[page]||Welcome
- return <><nav data-style={styleId} className="siteNav" aria-label="Main">
+ return <><nav className="siteNav" aria-label="Main">
   <a className="brandLink" href="#welcome" aria-label="Ha My — Back to cover" title="Back to cover">✧<span>Ha My</span></a>
   <div className="siteLinks">{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} aria-current={key===page?'page':undefined} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}</div>
   <div className="navActions"><Export/><a className="navCV" href={window.cvFile} download="Ha-My-CV.pdf" title="Download CV" aria-label="Download CV">
    <span>Download CV</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
   </a></div>
  </nav>
- {preview&&<HeaderOptions styleId={styleId} choose={choose}/>}
  <main className={opening.current?"opening":""}><article key={page} className={page}><Page email={email} path={path} show={(...args)=>set(args)}/></article></main>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
