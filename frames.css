@@ -157,3 +157,14 @@ article{animation:none}
  .job{font-size:13px;padding:8px 4px}
  .dates{font-size:12px}
 }
+@media(min-width:701px){
+ .timeline{max-width:690px;gap:10px}
+ .period{grid-template-columns:46px 1fr;gap:0}
+ .year{border-radius:7px 0 0 7px}
+ .period>div:last-child{background:#f0f5fb;border-radius:0 7px 7px 0}
+ .job{display:grid;grid-template-columns:1fr 158px;align-content:center;gap:3px 12px;padding:10px 20px;min-height:76px;font-size:16px;border-radius:0 7px 7px 0}
+ .job+.job{border-radius:0 0 7px 0}
+ .job .dates{grid-area:1/2/3/3;align-self:center;text-align:right;text-wrap:balance;font-size:14px;font-variant-numeric:tabular-nums}
+ .job .position{font-size:15px}
+ .job:hover,.job:focus-visible{background:#e0ecfc}
+}
