@@ -1,3 +1,4 @@
+import Experience from './Experience'
 import {flushSync} from 'react-dom'
 import {Frame,Export,Gallery,slots} from './photos'
 import React,{useState,useEffect,useRef} from 'react'
@@ -8,7 +9,7 @@ brands=between('Selected Brands & Agencies:','2. ABOUT ME'),projects=between('3.
 email='nguyenthihamy1824@gmail.com'
 const headings=['Overview','Key Responsibilities','Key Takeaway','Key Results','How I Built It','What I Designed','What I Did','Education','Tools','Personal Info']
 function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.includes(' — ')&&!l.includes(':')?'<h3>'+l+'</h3>':'<p>'+l.replace(/^([^:]+): /,'<b>$1</b> · ')+'</p>').join('')}
-const about=[between('Introduction','Work Experience'),between('Work Experience','Skills'),between('Skills','Education'), 'Education\n'+between('Education','3. PORTFOLIO')]
+const about=[between('Introduction','Work Experience'),null,between('Skills','Education'), 'Education\n'+between('Education','3. PORTFOLIO')]
 function CV(){return <a className="btn" href={window.cvFile} download="Ha-My-CV.pdf">Download CV ↓</a>}
 function Home({show}){return <><div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
@@ -24,19 +25,26 @@ function Introduction(){
   <div dangerouslySetInnerHTML={{__html:format('Personal Info'+info)}}/>
  </section>
 }
-function About(){
- const [index,set]=useState(0)
+const sections=['','/experience','/skills','/education']
+function About({path}){
+ const index=Math.max(0,sections.indexOf(path.slice(5)))
  return <><h2>About <i>me</i></h2>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
- <button key={t} className={index===i?'on':''} onClick={()=>set(i)}>{t}</button>)}</div>
- <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:<section dangerouslySetInnerHTML={{__html:format(about[index])}}/>}</div></>
+ <button key={t} className={index===i?'on':''} onClick={()=>{location.hash="about"+sections[i]}}>{t}</button>)}</div>
+ <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:index===1?<Experience/>:<section dangerouslySetInnerHTML={{__html:format(about[index])}}/>}</div></>
 }
-function Portfolio({show}){
+const slugs=['account','snapchat','design','events']
+function projectDetails(path){
+ const i=slugs.indexOf(path.split('/')[1])
+ if(!path.startsWith('portfolio/')||i<0)return null
+ const [title,...lines]=projects[i].split('\n')
+ return [title.replace(' -Snapchat',' · Snapchat'),lines.join('\n'),i]
+}
+function Portfolio(){
  const items=['Account Executive|TVH Media','Organic Channel Growth|Snapchat · Baby Boo','Visual Design|Nhật Ký 20 & STV Club','Event Logistics|FPS Freshmen Welcome']
  return <><h2>Selected <i>work</i></h2><div className="cards">{items.map((item,i)=>{
  const [name,client]=item.split('|')
- function project(){let [title,...lines]=projects[i].split('\n');show(title.replace(' -Snapchat',' · Snapchat'),lines.join('\n'),i)}
- return <div key={name} className="card"><Frame id={i+"-0"} label={slots[i][0]} shape="thumb"/><button className="row" onClick={project}><small>0{i+1}</small>
+ return <div key={name} className="card"><Frame id={i+"-0"} label={slots[i][0]} shape="thumb"/><button className="row" onClick={()=>{location.hash='portfolio/'+slugs[i]}}><small>0{i+1}</small>
  <div><strong>{name}</strong><br/>{client}</div><span>↗</span></button></div>
  })}</div></>
 }
@@ -64,11 +72,16 @@ function Welcome(){
  </div>
 }
 const pages={home:Home,about:About,portfolio:Portfolio,contact:Contact}
-const route=()=>Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'welcome'
+const route=()=>Object.hasOwn(pages,location.hash.slice(1).split('/')[0])?location.hash.slice(1):'welcome'
 function App(){
- const [page,setPage]=useState(route)
+ const [path,setPage]=useState(route)
+ const page=path.split('/')[0]
  const opening=useRef(page==="welcome")
- const [details,set]=useState(null)
+ const [details,set]=useState(()=>projectDetails(route()))
+ function close(){
+  if(projectDetails(path))location.replace('#portfolio')
+  else set(null)
+ }
  useEffect(()=>{
   let current=route(), target=current, frame=0, swapped=false
   const layer=document.querySelector('.tide')
@@ -76,7 +89,7 @@ function App(){
   function update(){
    opening.current=false
    current=target
-   flushSync(()=>{setPage(current);set(null)})
+   flushSync(()=>{setPage(current);set(projectDetails(current))})
   }
   function stop(){
    cancelAnimationFrame(frame)
@@ -86,7 +99,7 @@ function App(){
   }
   function change(){
    target=route()
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||document.querySelector('dialog[open]')){
+   if(current.split('/')[0]===target.split('/')[0]||matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||document.querySelector('dialog[open]')){
     stop()
     update()
     return
@@ -123,11 +136,11 @@ function App(){
  },[])
  const Page=pages[page]||Welcome
  return <><nav>{page!=='welcome'&&<a className="backCover" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>}{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
- <main className={opening.current?"opening":""}><article key={page} className={page}><Page show={(...args)=>set(args)}/></article></main>
+ <main className={opening.current?"opening":""}><article key={page} className={page}><Page path={path} show={(...args)=>set(args)}/></article></main>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
  </svg></div>
- {details&&<Details data={details} close={()=>set(null)}/>}</>
+ {details&&<Details data={details} close={close}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
 
