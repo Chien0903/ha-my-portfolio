@@ -28,15 +28,16 @@ function Icon({i}){
 }
 export default function Education(){
  return <section className="education">
-  <div className="eduPanel"><div className="degree">
+  <div className="eduPanel degree">
   <header><h3>Education</h3><span>2024–2027</span></header>
   <p><strong>Academy of Journalism and Communication (AJC) x Middlesex University</strong></p>
   <p>BA (Hons) Advertising, Public Relations &amp; Branding</p>
   </div>
-  <div className="toolPanel">
+  <div className="eduPanel toolPanel">
   <h3>Tools</h3>
   <ul>{tools.map((name,i)=><li key={name} title={name}><div aria-hidden="true"><Icon i={i}/></div>{name}</li>)}</ul>
   </div>
- </div></section>
+ </section>
 }
+
 

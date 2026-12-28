@@ -216,7 +216,7 @@ article{animation:none}
  .degree header span{font-size:12px;padding:4px 9px}
  .degree p{font-size:14px}
 }
-.toolPanel{margin-top:16px;padding-top:16px;border-top:1px solid #afc8ed}
+.toolPanel{margin-top:10px}
 .education ul{margin:14px 0 0;display:grid;grid-template-columns:repeat(10,1fr);gap:7px;padding:0;list-style:none}
 .education li{font-size:12px;text-align:center;line-height:1.3}
 .education li div{width:clamp(42px,4.3vw,56px);aspect-ratio:1;margin:0 auto 10px}
@@ -279,4 +279,5 @@ article.contact{display:block}
  .contactCard strong{flex-basis:100%;text-align:center}
 }
 @media(min-width:1200px){.education ul{gap:3px}.education li{white-space:nowrap}}
+
 
