@@ -1,4 +1,4 @@
-﻿.export{position:absolute;right:2vw;font-size:12px;border:1px solid #aec3e1;padding:5px 10px;border-radius:16px}
+.export{position:absolute;right:2vw;font-size:12px;border:1px solid #aec3e1;padding:5px 10px;border-radius:16px}
 .cover,.profile:has(.frame){display:grid;grid-template-columns:32% 1fr;align-items:center;gap:5%}
 .cover{margin:2vh 0 4vh}.cover h1{font-size:clamp(40px,5.1vw,72px)}.cover .intro{font-size:clamp(24px,2.5vw,40px)}
 .cover .lead{font-size:clamp(19px,1.8vw,26px)}.cover .bio{font-size:15px}.home .buttons{margin-bottom:0}
@@ -134,39 +134,40 @@ article{animation:none}
 }
 
 .timeline{max-width:640px;display:grid;gap:8px}
-.period{display:grid;grid-template-columns:44px 1fr;gap:16px}
-.year{display:grid;place-items:center;background:#345fa4;color:white;border-radius:5px}
-.period:nth-child(2) .year{background:#5177ad}
-.period:nth-child(3) .year{background:#adc9ec;color:#193762}
-.period:nth-child(4) .year{background:#dbe9fc;color:#193762}
+.period{display:grid;grid-template-columns:44px 1fr;gap:0;--accent:#345fa4;--wash:#e7effd;--hover:#d5e5ff}
+.period:nth-child(2){--accent:#7850a4;--wash:#f2eafd;--hover:#e8dbfa}
+.period:nth-child(3){--accent:#15746b;--wash:#e2f5ef;--hover:#cceee4}
+.period:nth-child(4){--accent:#ac5029;--wash:#ffecdf;--hover:#ffddc8}
+.year{display:grid;place-items:center;background:var(--accent);color:white;border-radius:7px 0 0 7px}
+.period>div:last-child{background:var(--wash);border-radius:0 7px 7px 0}
 .year span{writing-mode:vertical-rl;transform:rotate(180deg);font:bold 13px/1 Arial;white-space:nowrap}
 .job{display:block;border-radius:8px;padding:7px 10px;line-height:1.4;font-size:15px;transition:background .2s}
-.job:hover,.job:focus-visible{background:#e7effb}
+.job:hover,.job:focus-visible{background:var(--hover)}
 .job+.job{border-top:1px solid #d3def0}
 .dates{font-size:13px;color:#465970}
 .job em{font-weight:400;color:#334866}
 .job em span{color:#277452}
-.position{color:var(--blue);font-weight:600}
+.position{color:var(--accent);font-weight:600}
 .position span{display:inline-block;transition:transform .2s}
 .job:hover .position span{transform:translate(3px,-2px)}
 .about:has(.timeline) h2{font-size:clamp(40px,6.5vh,62px);margin-bottom:14px}
 .about:has(.timeline) .tabs{margin:14px auto 18px}
 @media(max-width:650px){
- .period{grid-template-columns:32px 1fr;gap:6px}
+ .period{grid-template-columns:32px 1fr;gap:0}
  .year span{font-size:12px}
- .job{font-size:13px;padding:8px 4px}
+ .job{font-size:13px;padding:8px 7px}
  .dates{font-size:12px}
 }
 @media(min-width:701px){
  .timeline{max-width:690px;gap:10px}
  .period{grid-template-columns:46px 1fr;gap:0}
  .year{border-radius:7px 0 0 7px}
- .period>div:last-child{background:#f0f5fb;border-radius:0 7px 7px 0}
+
  .job{display:grid;grid-template-columns:1fr 158px;align-content:center;gap:3px 12px;padding:10px 20px;min-height:76px;font-size:16px;border-radius:0 7px 7px 0}
  .job+.job{border-radius:0 0 7px 0}
  .job .dates{grid-area:1/2/3/3;align-self:center;text-align:right;text-wrap:balance;font-size:14px;font-variant-numeric:tabular-nums}
  .job .position{font-size:15px}
- .job:hover,.job:focus-visible{background:#e0ecfc}
+
 }
 .year{padding-block:11px}
 .year span{font-size:12px}
