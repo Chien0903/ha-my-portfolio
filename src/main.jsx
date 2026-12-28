@@ -1,4 +1,5 @@
-﻿import Education from './Education'
+import Contact from './Contact'
+import Education from './Education'
 import Skills from './Skills'
 import Experience from './Experience'
 import {flushSync} from 'react-dom'
@@ -17,9 +18,6 @@ function Home({show}){return <><div className="cover"><div className="print"><Fr
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
 <div className="buttons"><a className="btn primary" href="#portfolio">View Portfolio ↗</a><CV/></div>
 </div></div><footer>✧ <button onClick={()=>show("Selected Brands & Agencies",brands)}>Selected Brands & Agencies ＋</button> ✧</footer></>}
-function Contact(){function send(e){e.preventDefault();let f=e.target;location.href='mailto:'+email+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(f.message.value+'\n\n'+f.sender.value+'\n'+f.address.value)}
-return <><h2>Let’s <i>connect</i></h2><div className="contact"><section><p className="lead">{between('Sub-text:','Direct Info:')}</p><a href={"mailto:"+email}><b>{email}</b></a><p>Cau Giay, Hanoi</p><br/><CV/></section><form onSubmit={send}><label>Your Name<input required name="sender"/></label><label>Email Address<input type="email" required name="address"/></label><label>Message<textarea rows="3" required name="message"></textarea></label><button className="btn primary">Send Message ↗</button><p>Opens your email app to review and send.</p></form></div></>}
-
 function Introduction(){
  const [text,info]=introduction.split('Personal Info')
  return <section className="introduction">
@@ -138,7 +136,7 @@ function App(){
  },[])
  const Page=pages[page]||Welcome
  return <><nav>{page!=='welcome'&&<a className="backCover" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>}{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
- <main className={opening.current?"opening":""}><article key={page} className={page}><Page path={path} show={(...args)=>set(args)}/></article></main>
+ <main className={opening.current?"opening":""}><article key={page} className={page}><Page email={email} path={path} show={(...args)=>set(args)}/></article></main>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
  </svg></div>

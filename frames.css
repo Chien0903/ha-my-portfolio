@@ -228,3 +228,45 @@ article{animation:none}
  .education li{font-size:10px}
 }
 
+
+article.contact{display:block}
+.contactLayout{display:grid;grid-template-columns:36% 1fr;gap:6%;align-items:center;padding:5% 2%}
+.seal{width:100%;max-width:335px;position:relative;margin:auto}
+.seal h2{margin:0}
+.seal svg{display:block;width:100%;fill:#345fa4;font:600 23px Arial,sans-serif;letter-spacing:7px}
+.seal p{position:absolute;inset:0;display:grid;align-content:center;text-align:center;font:clamp(32px,4vw,60px)/.96 Georgia,serif;color:#345fa4;letter-spacing:-.055em}
+.seal i{font:1.2em/1 Vibes,cursive;color:#628bc9}
+.contactList{display:grid;gap:clamp(22px,4vh,42px)}
+.contactCard{display:flex;align-items:center;gap:12px;width:90%;min-height:90px;padding:20px clamp(16px,2vw,30px);background:#edf4ff;border:1px solid #91b3df;border-radius:16px;box-shadow:4px 5px #d8e6fa;outline:1px dashed #adc7ea;outline-offset:-6px;color:#304f80}
+.contactCard:nth-child(2){justify-self:end;background:#fffdf6}
+.contactCard:last-child{transform:translateX(-5%)}
+.contactCard strong{font:normal clamp(20px,2vw,28px) Georgia,serif;margin-right:auto;color:#25477c;white-space:nowrap}
+.contactCard span{display:flex;align-items:center;gap:9px}
+.fb{background:#345fa4;color:white;display:inline-grid;place-items:end center;width:21px;height:21px;border-radius:50%;font:bold 20px/1 Arial}
+.phoneLinks a:last-child{border:1px solid #90aed8;padding:3px 8px;border-radius:20px;font-size:14px}
+.contactCard:hover,.contactCard:focus-within{box-shadow:4px 6px #b1cef5;border-color:#527fbe}
+.phoneLinks a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ .seal svg{animation:rotateRing 55s linear infinite}
+ .seal:hover svg{animation-play-state:paused}
+ .contactCard{transition:box-shadow .24s,translate .24s}
+ .contactCard:hover{translate:0 -3px}
+}
+@keyframes rotateRing{to{transform:rotate(360deg)}}
+@media(max-width:1000px){
+ .contactLayout{grid-template-columns:32% 1fr;padding-inline:0;gap:4%}
+ .contactCard{width:96%;font-size:14px}
+ .contactCard:last-child{transform:none}
+}
+@media(max-width:800px){
+ .contactLayout{display:flex;flex-direction:column;gap:24px;padding:0}
+ .seal{width:min(220px,46vw,29vh)}
+ .contactList{width:min(100%,470px);gap:16px}
+ .contactCard{width:100%;min-height:72px;padding:16px;gap:7px}
+ .contactCard strong{font-size:18px}
+ .phoneLinks a:last-child{font-size:12px}
+}
+@media(max-width:430px){
+ .contactCard{flex-wrap:wrap;justify-content:center;font-size:14px}
+ .contactCard strong{flex-basis:100%;text-align:center}
+}
