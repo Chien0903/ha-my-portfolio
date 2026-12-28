@@ -8,16 +8,16 @@ import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {copy} from './content'
 const between=(a,b)=>copy.split(a)[1].split(b)[0].trim(),
-brands=between('Selected Brands & Agencies:','2. ABOUT ME'),projects=between('3. PORTFOLIO','4. CONTACT').split(/Project \d: /).slice(1),
+projects=between('3. PORTFOLIO','4. CONTACT').split(/Project \d: /).slice(1),
 email='nguyenthihamy1824@gmail.com'
 const headings=['Overview','Key Responsibilities','Key Takeaway','Key Results','How I Built It','What I Designed','What I Did','Education','Tools','Personal Info']
 function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.includes(' — ')&&!l.includes(':')?'<h3>'+l+'</h3>':'<p>'+l.replace(/^([^:]+): /,'<b>$1</b> · ')+'</p>').join('')}
 const introduction=between('Introduction','Work Experience')
 function CV(){return <a className="btn" href={window.cvFile} download="Ha-My-CV.pdf">Download CV ↓</a>}
-function Home({show}){return <><div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
+function Home(){return <div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
 <div className="buttons"><a className="btn primary" href="#portfolio">View Portfolio ↗</a><CV/></div>
-</div></div><footer>✧ <button onClick={()=>show("Selected Brands & Agencies",brands)}>Selected Brands & Agencies ＋</button> ✧</footer></>}
+</div></div>}
 function Introduction(){
  const [text,info]=introduction.split('Personal Info')
  return <section className="introduction">
