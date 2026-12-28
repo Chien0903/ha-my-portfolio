@@ -1,4 +1,4 @@
-.export{position:absolute;right:2vw;font-size:12px;border:1px solid #aec3e1;padding:5px 10px;border-radius:16px}
+﻿.export{position:absolute;right:2vw;font-size:12px;border:1px solid #aec3e1;padding:5px 10px;border-radius:16px}
 .cover,.profile:has(.frame){display:grid;grid-template-columns:32% 1fr;align-items:center;gap:5%}
 .cover{margin:2vh 0 4vh}.cover h1{font-size:clamp(40px,5.1vw,72px)}.cover .intro{font-size:clamp(24px,2.5vw,40px)}
 .cover .lead{font-size:clamp(19px,1.8vw,26px)}.cover .bio{font-size:15px}.home .buttons{margin-bottom:0}
@@ -216,7 +216,7 @@ article{animation:none}
  .degree header span{font-size:12px;padding:4px 9px}
  .degree p{font-size:14px}
 }
-.toolPanel{margin-top:22px}
+.toolPanel{margin-top:16px;padding-top:16px;border-top:1px solid #afc8ed}
 .education ul{margin:14px 0 0;display:grid;grid-template-columns:repeat(10,1fr);gap:7px;padding:0;list-style:none}
 .education li{font-size:12px;text-align:center;line-height:1.3}
 .education li div{width:clamp(42px,4.3vw,56px);aspect-ratio:1;margin:0 auto 10px}
@@ -279,3 +279,4 @@ article.contact{display:block}
  .contactCard strong{flex-basis:100%;text-align:center}
 }
 @media(min-width:1200px){.education ul{gap:3px}.education li{white-space:nowrap}}
+
