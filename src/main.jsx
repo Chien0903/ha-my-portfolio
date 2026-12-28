@@ -1,4 +1,5 @@
-﻿import Skills from './Skills'
+﻿import Education from './Education'
+import Skills from './Skills'
 import Experience from './Experience'
 import {flushSync} from 'react-dom'
 import {Frame,Export,Gallery,slots} from './photos'
@@ -10,7 +11,7 @@ brands=between('Selected Brands & Agencies:','2. ABOUT ME'),projects=between('3.
 email='nguyenthihamy1824@gmail.com'
 const headings=['Overview','Key Responsibilities','Key Takeaway','Key Results','How I Built It','What I Designed','What I Did','Education','Tools','Personal Info']
 function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.includes(' — ')&&!l.includes(':')?'<h3>'+l+'</h3>':'<p>'+l.replace(/^([^:]+): /,'<b>$1</b> · ')+'</p>').join('')}
-const about=[between('Introduction','Work Experience'),null,null, 'Education\n'+between('Education','3. PORTFOLIO')]
+const introduction=between('Introduction','Work Experience')
 function CV(){return <a className="btn" href={window.cvFile} download="Ha-My-CV.pdf">Download CV ↓</a>}
 function Home({show}){return <><div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
@@ -20,7 +21,7 @@ function Contact(){function send(e){e.preventDefault();let f=e.target;location.h
 return <><h2>Let’s <i>connect</i></h2><div className="contact"><section><p className="lead">{between('Sub-text:','Direct Info:')}</p><a href={"mailto:"+email}><b>{email}</b></a><p>Cau Giay, Hanoi</p><br/><CV/></section><form onSubmit={send}><label>Your Name<input required name="sender"/></label><label>Email Address<input type="email" required name="address"/></label><label>Message<textarea rows="3" required name="message"></textarea></label><button className="btn primary">Send Message ↗</button><p>Opens your email app to review and send.</p></form></div></>}
 
 function Introduction(){
- const [text,info]=about[0].split('Personal Info')
+ const [text,info]=introduction.split('Personal Info')
  return <section className="introduction">
   {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j}>{part}</strong>:part)}</p>)}
   <div dangerouslySetInnerHTML={{__html:format('Personal Info'+info)}}/>
@@ -32,7 +33,7 @@ function About({path}){
  return <><h2>About <i>me</i></h2>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>{location.hash="about"+sections[i]}}>{t}</button>)}</div>
- <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:index===1?<Experience/>:index===2?<Skills/>:<section dangerouslySetInnerHTML={{__html:format(about[index])}}/>}</div></>
+ <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:index===1?<Experience/>:index===2?<Skills/>:<Education/>}</div></>
 }
 const slugs=['account','snapchat','design','events']
 function projectDetails(path){
@@ -144,6 +145,7 @@ function App(){
  {details&&<Details data={details} close={close}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

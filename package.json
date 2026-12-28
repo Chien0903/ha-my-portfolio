@@ -2,7 +2,7 @@
   "name": "ha-my-portfolio",
   "private": true,
   "scripts": {
-    "build": "esbuild src/main.jsx --bundle --minify --outfile=app.js && node pack.cjs && node publish.cjs",
+    "build": "esbuild src/main.jsx --loader:.svg=dataurl --bundle --minify --outfile=app.js && node pack.cjs && node publish.cjs",
     "dev": "npm run build && esbuild --servedir=."
   },
   "dependencies": {
@@ -14,3 +14,4 @@
     "esbuild": "^0.25.0"
   }
 }
+
