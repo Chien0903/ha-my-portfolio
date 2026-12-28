@@ -1,4 +1,4 @@
-﻿import Contact,{Postmark} from './Contact'
+import Contact,{Postmark} from './Contact'
 import Education from './Education'
 import Skills from './Skills'
 import Experience from './Experience'
@@ -28,7 +28,7 @@ function Introduction(){
 const sections=['','/experience','/skills','/education']
 function About({path}){
  const index=Math.max(0,sections.indexOf(path.slice(5)))
- return <><header className="aboutHead"><span aria-hidden="true">Ha My</span><h2>About <i>me</i></h2><Postmark/></header>
+ return <><header className="aboutHead"><svg className="flight" viewBox="0 0 150 56" aria-hidden="true"><path d="M3 35Q45 52 62 31C87 0 36 9 55 31Q76 52 118 18" stroke="#7196ca" strokeDasharray="4 4" strokeWidth="1.5" fill="none"/><path d="M110 12l35-9-15 29-5-12-8 3 2-6 19-11-21 9Z" fill="#537eb9"/></svg><h2>About <i>me</i></h2><Postmark/></header>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>{location.hash="about"+sections[i]}}>{t}</button>)}</div>
  <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:index===1?<Experience/>:index===2?<Skills/>:<Education/>}</div></>
@@ -135,7 +135,13 @@ function App(){
   return ()=>{stop();window.removeEventListener('hashchange',change)}
  },[])
  const Page=pages[page]||Welcome
- return <><nav>{page!=='welcome'&&<a className="backCover" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>}{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}<Export/></nav>
+ return <><nav className="siteNav" aria-label="Main">
+  <a className="brandLink" href="#welcome" aria-label="Ha My — Back to cover" title="Back to cover">✧<span>Ha My</span></a>
+  <div className="siteLinks">{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} aria-current={key===page?'page':undefined} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}</div>
+  <div className="navActions"><Export/><a className="navCV" href={window.cvFile} download="Ha-My-CV.pdf" title="Download CV" aria-label="Download CV">
+   <span>Download CV</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+  </a></div>
+ </nav>
  <main className={opening.current?"opening":""}><article key={page} className={page}><Page email={email} path={path} show={(...args)=>set(args)}/></article></main>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
