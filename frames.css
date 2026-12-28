@@ -179,3 +179,4 @@ article{animation:none}
  .year{padding-block:9px}
  .year span{font-size:11px}
 }
+.introduction > p{text-align:justify;text-align-last:left;hyphens:auto}
