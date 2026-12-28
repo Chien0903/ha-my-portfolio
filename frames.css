@@ -168,3 +168,14 @@ article{animation:none}
  .job .position{font-size:15px}
  .job:hover,.job:focus-visible{background:#e0ecfc}
 }
+.year{padding-block:11px}
+.year span{font-size:12px}
+@media(min-width:701px){
+ .period{grid-template-columns:52px 1fr}
+ .job{padding-inline:26px}
+ .about:has(.timeline){padding-block:24px}
+}
+@media(max-width:700px){
+ .year{padding-block:9px}
+ .year span{font-size:11px}
+}
