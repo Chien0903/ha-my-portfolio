@@ -1,16 +1,16 @@
 import React,{useSyncExternalStore,useRef} from 'react'
 const published=!!window.portfolioPhotos
-const photos={cover:window.homePortrait,...window.portfolioPhotos}
+const photos={cover:window.homePortrait,about:window.aboutPortrait,...window.portfolioPhotos}
 const key='hamy-frames-v1'
 if(!published)try{Object.assign(photos,JSON.parse(localStorage.getItem(key)))}catch{}
 function save(){
- try{localStorage.setItem(key,JSON.stringify({...photos,cover:photos.cover===window.homePortrait?undefined:photos.cover}))}
+ try{localStorage.setItem(key,JSON.stringify({...photos,about:photos.about===window.aboutPortrait?undefined:photos.about,cover:photos.cover===window.homePortrait?undefined:photos.cover}))}
  catch{alert('Bộ nhớ trình duyệt đã đầy hoặc bị chặn. Hãy tải bản HTML trước khi đóng trang.')}
 }
 export function Export(){
  if(published)return null
  function download(){
- const html='<!doctype html><html lang="en">'+document.head.outerHTML+'<body><div id="root"></div><script>window.portfolioPhotos='+JSON.stringify({...photos,cover:photos.cover===window.homePortrait?undefined:photos.cover}).replaceAll('<','\\u003c')+'</script>'+document.querySelector('#bundle').outerHTML+'</body></html>'
+ const html='<!doctype html><html lang="en">'+document.head.outerHTML+'<body><div id="root"></div><script>window.portfolioPhotos='+JSON.stringify({...photos,about:photos.about===window.aboutPortrait?undefined:photos.about,cover:photos.cover===window.homePortrait?undefined:photos.cover}).replaceAll('<','\\u003c')+'</script>'+document.querySelector('#bundle').outerHTML+'</body></html>'
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}))
  a.download='Ha-My-Portfolio.html'

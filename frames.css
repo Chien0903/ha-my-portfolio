@@ -119,3 +119,16 @@ article{animation:none}
  .opening .btn:focus-visible{animation:none}
 }
 
+.introduction strong{color:#233f6e}
+.introduction p{margin:0 0 1em}
+@media(min-width:851px){
+ .profile:has(.introduction){align-items:start;gap:4%;font-size:15px}
+ .profile .portrait{aspect-ratio:3/4}
+}
+.introduction h3{margin:10px 0 6px}
+.introduction div p{margin:0 0 3px}
+@media(min-width:851px) and (max-height:850px){
+ .about h2{font-size:clamp(44px,7vh,66px);margin-bottom:14px}
+ .about .tabs{margin:14px auto 18px}
+ .introduction{line-height:1.43}
+}

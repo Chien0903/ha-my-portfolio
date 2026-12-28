@@ -1,4 +1,4 @@
-﻿import {flushSync} from 'react-dom'
+import {flushSync} from 'react-dom'
 import {Frame,Export,Gallery,slots} from './photos'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -17,12 +17,19 @@ function Home({show}){return <><div className="cover"><div className="print"><Fr
 function Contact(){function send(e){e.preventDefault();let f=e.target;location.href='mailto:'+email+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(f.message.value+'\n\n'+f.sender.value+'\n'+f.address.value)}
 return <><h2>Let’s <i>connect</i></h2><div className="contact"><section><p className="lead">{between('Sub-text:','Direct Info:')}</p><a href={"mailto:"+email}><b>{email}</b></a><p>Cau Giay, Hanoi</p><br/><CV/></section><form onSubmit={send}><label>Your Name<input required name="sender"/></label><label>Email Address<input type="email" required name="address"/></label><label>Message<textarea rows="3" required name="message"></textarea></label><button className="btn primary">Send Message ↗</button><p>Opens your email app to review and send.</p></form></div></>}
 
+function Introduction(){
+ const [text,info]=about[0].split('Personal Info')
+ return <section className="introduction">
+  {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j}>{part}</strong>:part)}</p>)}
+  <div dangerouslySetInnerHTML={{__html:format('Personal Info'+info)}}/>
+ </section>
+}
 function About(){
  const [index,set]=useState(0)
  return <><h2>About <i>me</i></h2>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>set(i)}>{t}</button>)}</div>
- <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}<section dangerouslySetInnerHTML={{__html:format(about[index])}}/></div></>
+ <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:<section dangerouslySetInnerHTML={{__html:format(about[index])}}/>}</div></>
 }
 function Portfolio({show}){
  const items=['Account Executive|TVH Media','Organic Channel Growth|Snapchat · Baby Boo','Visual Design|Nhật Ký 20 & STV Club','Event Logistics|FPS Freshmen Welcome']
