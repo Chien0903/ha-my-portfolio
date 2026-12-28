@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import openai from './openai.svg'
 
 const tools = ['Canva','CapCut','Photoshop','ChatGPT','Claude','Google Docs','Google Sheets','Google Slides','Word','Excel']
@@ -28,9 +28,11 @@ function Icon({i}){
 }
 export default function Education(){
  return <section className="education">
-  <h3>Education</h3>
-  <p><strong>Academy of Journalism and Communication (AJC) x Middlesex University</strong> <span>(2024–2027)</span></p>
+  <div className="degree">
+  <header><h3>Education</h3><span>2024–2027</span></header>
+  <p><strong>Academy of Journalism and Communication (AJC) x Middlesex University</strong></p>
   <p>BA (Hons) Advertising, Public Relations &amp; Branding</p>
+  </div>
   <h3>Tools</h3>
   <ul>{tools.map((name,i)=><li key={name} title={name}><div aria-hidden="true"><Icon i={i}/></div>{name}</li>)}</ul>
  </section>
