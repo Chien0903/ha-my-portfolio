@@ -1,4 +1,4 @@
-import Contact,{Postmark} from './Contact'
+﻿import Contact,{Postmark} from './Contact'
 import Education from './Education'
 import Skills from './Skills'
 import Experience from './Experience'
@@ -136,7 +136,7 @@ function App(){
  },[])
  const Page=pages[page]||Welcome
  return <><nav className="siteNav" aria-label="Main">
-  <a className="brandLink" href="#welcome" aria-label="Ha My — Back to cover" title="Back to cover">✧<span>Ha My</span></a>
+  <a className="brandLink" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>
   <div className="siteLinks">{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} aria-current={key===page?'page':undefined} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}</div>
   <div className="navActions"><Export/><a className="navCV" href={window.cvFile} download="Ha-My-CV.pdf" title="Download CV" aria-label="Download CV">
    <span>Download CV</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
