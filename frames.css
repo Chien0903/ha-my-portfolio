@@ -322,3 +322,44 @@ article.contact:after{content:"";display:block;height:7px;margin:34px 0 0;backgr
  .contactCard span{overflow-wrap:anywhere}
 }
 
+
+/* About correspondence */
+article.about{padding-block:clamp(22px,3.5vh,38px);background:radial-gradient(#769bd51c .8px,transparent 1px) 0 0/14px 14px,var(--paper)}
+.aboutHead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.about .aboutHead h2,.about:has(.timeline) .aboutHead h2{font-size:clamp(44px,6.5vh,68px);margin:0}
+.aboutHead>span{font:42px/1 Vibes,cursive;color:#5078b7;transform:rotate(-6deg);width:fit-content;margin-left:10px}
+.aboutHead>span:after{content:"";display:block;border-top:1px solid #91b0df;border-radius:50%;height:8px;transform:rotate(3deg)}
+.aboutHead .postmark{justify-self:end;width:clamp(116px,10vw,155px)}
+.about .tabs,.about:has(.timeline) .tabs{margin:12px auto 20px}
+.about .profile{border-top:1px dashed #a4bfe7;padding-top:20px}
+.about .timeline{max-width:880px}
+.about .skillGroups{margin-block:6px 2px}
+.about .education{padding:0}
+.profile .portrait{border:6px solid white;box-shadow:0 0 0 1px #a9c2e4,4px 5px #d4e3f9}
+.personalNote{background:#eaf2ff;border:1px solid #b2cbed;border-radius:14px;padding:10px 16px;display:flex;flex-wrap:wrap;column-gap:20px;align-items:center}
+.personalNote h3{width:100%;margin:0 0 4px;font-size:22px}
+.personalNote p{font-size:14px}
+@media(min-width:951px){
+ .about .skillGroups{gap:20px}
+ .about .skillGroups section{padding:18px;border-radius:18px;border:1px solid #b6ccec;background:#f4f8ff}
+ .about .skillGroups section+section{border-color:#aed9ce;background:#f1fbf8}
+ .skillGroups h3:before{content:'✧';margin-right:9px;color:#527dbd}
+ .skillGroups section+section h3:before{color:#298471}
+}
+@media(max-width:750px){
+ .aboutHead{gap:4px}
+ .aboutHead>span{font-size:24px;margin:0}
+ .about .aboutHead h2,.about:has(.timeline) .aboutHead h2{font-size:clamp(29px,8vw,43px)}
+ .aboutHead .postmark{width:min(19vw,105px)}
+ .about .profile{padding-top:12px}
+ .about .tabs,.about:has(.timeline) .tabs{margin:12px auto}
+ .about .skillGroups{margin-top:0}
+ .personalNote{padding:10px}
+ .personalNote p{overflow-wrap:anywhere;max-width:100%}
+}
+@media(min-width:851px) and (max-height:800px){
+ .about .profile{padding-top:14px}
+ .about .tabs,.about:has(.timeline) .tabs{margin:8px auto 14px}
+ .aboutHead .postmark{width:115px}
+}
+@media(min-width:851px) and (max-height:800px){article.about{padding-block:20px}}

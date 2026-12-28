@@ -1,9 +1,9 @@
-import React from 'react'
+﻿import React from 'react'
 
 const facebook = 'ngxhmy'
 const phone = '0813317678'
 
-function Postmark(){
+export function Postmark(){
  return <svg className="postmark" viewBox="0 0 200 94" aria-hidden="true">
   <g transform="rotate(8 150 45)">
    <rect x="118" y="7" width="67" height="79" fill="#b7d4fa" stroke="#b7d4fa" strokeWidth="6" strokeDasharray="4 4"/>
@@ -53,3 +53,4 @@ export default function Contact({email}){
   </div>
  </div></>
 }
+

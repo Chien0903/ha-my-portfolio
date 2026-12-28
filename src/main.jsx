@@ -1,4 +1,4 @@
-import Contact from './Contact'
+﻿import Contact,{Postmark} from './Contact'
 import Education from './Education'
 import Skills from './Skills'
 import Experience from './Experience'
@@ -22,13 +22,13 @@ function Introduction(){
  const [text,info]=introduction.split('Personal Info')
  return <section className="introduction">
   {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j}>{part}</strong>:part)}</p>)}
-  <div dangerouslySetInnerHTML={{__html:format('Personal Info'+info)}}/>
+  <div className="personalNote" dangerouslySetInnerHTML={{__html:format('Personal Info'+info)}}/>
  </section>
 }
 const sections=['','/experience','/skills','/education']
 function About({path}){
  const index=Math.max(0,sections.indexOf(path.slice(5)))
- return <><h2>About <i>me</i></h2>
+ return <><header className="aboutHead"><span aria-hidden="true">Ha My</span><h2>About <i>me</i></h2><Postmark/></header>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>{location.hash="about"+sections[i]}}>{t}</button>)}</div>
  <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:index===1?<Experience/>:index===2?<Skills/>:<Education/>}</div></>
@@ -143,6 +143,7 @@ function App(){
  {details&&<Details data={details} close={close}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 
