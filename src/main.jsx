@@ -140,14 +140,21 @@ function App(){
  const [cvOpen,setCVOpen]=useState(false)
  const openCV=()=>setCVOpen(true)
  const Page=pages[page]||Welcome
- return <><nav className="siteNav" aria-label="Main">
+ const font=new URLSearchParams(location.search).get('font')
+ const preview=page==='home'&&['arial','times'].includes(font)
+ return <><nav className="siteNav" aria-label="Main" data-preview={preview?font:undefined}>
   <a className="brandLink" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>
   <div className="siteLinks">{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} aria-current={key===page?'page':undefined} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}</div>
   <div className="navActions"><Export/><button className="navCV" onClick={openCV} title="View CV" aria-haspopup="dialog" aria-label="View CV">
    <span>View CV</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg>
   </button></div>
  </nav>
- <main className={opening.current?"opening":""}><article key={page} className={page}><Page openCV={openCV} email={email} path={path} show={(...args)=>set(args)}/></article></main>
+ <main className={opening.current?"opening":""}><article key={page} className={page}>
+  {preview&&<div className="fontOptions" role="group" aria-label="Compare fonts">
+   <a href="?font=arial#home" aria-current={font==='arial'?'true':undefined}>A · Arial</a>
+   <a href="?font=times#home" aria-current={font==='times'?'true':undefined}>B · Times New Roman</a>
+  </div>}
+  <Page openCV={openCV} email={email} path={path} show={(...args)=>set(args)}/></article></main>
  <footer className="siteFooter">
   <span className="footerName">Nguyen Thi Ha My</span>
   <a href={'tel:'+phone}>Phone: {phone}</a>

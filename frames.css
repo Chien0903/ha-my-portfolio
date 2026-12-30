@@ -558,3 +558,10 @@ dialog.cvViewer.studentViewer{width:min(92vw,80dvh,900px)}
 .clientLogos>div{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:6px;padding:10px 3px;background:white;border:1px solid #dce6f4;border-radius:10px;font:600 13px/1.25 Arial;color:#264674}
 .clientLogos img{width:60px;height:34px;object-fit:contain}
 .clientLogos>div:last-child{font:bold italic 23px Georgia;color:#155194}
+#root:has(.siteNav[data-preview="arial"]){--sample-font:Arial,sans-serif}
+#root:has(.siteNav[data-preview="times"]){--sample-font:"Times New Roman",serif}
+#root:has(.siteNav[data-preview]) :is(.siteNav,.home,.siteFooter,.cvViewer),
+#root:has(.siteNav[data-preview]) :is(.siteNav,.home,.siteFooter,.cvViewer) *{font-family:var(--sample-font)!important}
+.fontOptions{display:inline-flex;padding:3px;background:#eaf2ff;border:1px solid #afc7ec;border-radius:30px;max-width:100%}
+.fontOptions a{padding:6px 12px;font-size:14px;line-height:1.25;border-radius:24px;color:#25487d}
+.fontOptions a[aria-current]{background:#345fa4;color:white}
