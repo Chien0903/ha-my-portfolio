@@ -13,18 +13,14 @@ import {createRoot} from 'react-dom/client'
 import {copy} from './content'
 const between=(a,b)=>copy.split(a)[1].split(b)[0].trim(),
 email='nguyenthihamy1824@gmail.com'
-const headings=['Overview','Key Responsibilities','Key Takeaway','Key Results','How I Built It','What I Designed','What I Did','Education','Tools','Personal Info']
-function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.includes(' — ')&&!l.includes(':')?'<h3>'+l+'</h3>':'<p>'+l.replace(/^([^:]+): /,'<b>$1</b> · ')+'</p>').join('')}
-const introduction=between('Introduction','Work Experience')
 function Home({openCV}){return <div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi Ha My</h1>
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
 <div className="buttons"><a className="btn" href="#about">About Me ↗</a><a className="btn primary" href="#portfolio">View Portfolio ↗</a></div>
 </div></div>}
 function Introduction(){
- const [text,info]=introduction.split('Personal Info')
+ const text=between('Introduction','Personal Info')
  return <section className="introduction">
-  {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j} className={part==='Nguyen Thi Ha My'?'profileName':undefined}>{part}</strong>:part)}</p>)}
-  <div className="personalNote" dangerouslySetInnerHTML={{__html:format('Personal Info'+info)}}/>
+  {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j} className={part==='Nguyễn Thị Hà My'?'profileName':undefined}>{part}</strong>:part)}</p>)}
  </section>
 }
 const sections=['','/experience','/skills','/education']
