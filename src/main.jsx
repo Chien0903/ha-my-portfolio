@@ -44,7 +44,7 @@ function Portfolio(){
   {photos[i] ? <div className="frame stamp"><img src={photos[i]} alt={client} style={{objectFit:i===0?'cover':'contain'}}/></div> :
    <Frame id={i+"-0"} label={slots[i][0]} shape="stamp"><Stamp index={i}/></Frame>}
   <a className="workLink" href={'#portfolio/'+slugs[i]}>
-   <div className="workNo">0{i+1}</div>
+   <div className="workNo">{i+1}</div>
    <strong>{name}</strong><span>{client}</span>
    <div className="workMore">View project <span aria-hidden="true">↗</span></div>
   </a>
