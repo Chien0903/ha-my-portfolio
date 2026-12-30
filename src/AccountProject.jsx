@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import {Gallery} from './photos'
 
 const scope = [
@@ -17,9 +17,13 @@ function Points({items}){
 }
 export default function AccountProject(){
  return <section className="accountCase">
-  <small>01　/　Account Executive · TVH Media</small>
+  <header className="caseLabel">
+   <span className="caseNumber">01</span>
+   <strong>Account Executive</strong>
+   <span className="caseCompany">TVH Media</span>
+  </header>
   <h2>Multi-Platform Social Media Campaign Management</h2>
-  <p className="caseMeta">TVH Media　·　Account Executive　·　May 2026 – Present</p>
+  <p className="caseMeta">May 2026 &ndash; Present</p>
   <h3>Context</h3>
   <p>TVH Media operates a network of high-reach channels including <strong>Tuyền Văn Hóa, TVH News, TVH Xã Hội and Bóng Đá</strong> across Facebook, TikTok and YouTube. Brands and agencies need to reach audiences on several platforms at short notice.</p>
   <p>As the main contact between clients and production teams, I keep the message consistent, protect brand safety and make sure content goes live on time.</p>
