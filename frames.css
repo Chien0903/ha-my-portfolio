@@ -119,6 +119,7 @@ article{animation:none}
  .opening .btn:focus-visible{animation:none}
 }
 
+.introduction,.cover .lead,.cover .bio{font-family:Arial,sans-serif;letter-spacing:normal}
 .introduction strong{color:#233f6e}
 .introduction p{margin:0 0 1em}
 @media(min-width:851px){
