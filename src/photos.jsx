@@ -21,7 +21,7 @@ export function Export(){
 }
 const listeners=new Set()
 function subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)}
-export function Frame({id,label,shape='land'}){
+export function Frame({id,label,shape='land',children}){
  const input=useRef(null)
  const url=useSyncExternalStore(subscribe,()=>photos[id])
  function update(value){photos[id]=value??null;listeners.forEach(fn=>fn());save()}
@@ -43,7 +43,7 @@ export function Frame({id,label,shape='land'}){
  }
 
  return <div className={'frame '+shape}>
- {url?<img src={url} alt={label}/>:<div className="sky"><span>{!published&&'＋ '}{label}</span></div>}
+ {url?<img src={url} alt={label}/>:children||<div className="sky"><span>{!published&&'＋ '}{label}</span></div>}
  {!published&&<><input hidden ref={input} type="file" accept="image/jpeg,image/png,image/webp" onChange={choose}/>
  <button className="pick" aria-label={'Choose '+label} title={'Chọn ảnh · '+label} onClick={()=>input.current.click()}/>
  {url&&<button className="remove" aria-label={'Remove '+label} onClick={()=>update(undefined)}>×</button>}</>}
