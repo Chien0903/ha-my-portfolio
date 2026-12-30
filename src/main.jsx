@@ -20,7 +20,7 @@ function Home({openCV}){return <div className="cover"><div className="print"><Fr
 function Introduction(){
  const text=between('Introduction','Personal Info')
  return <section className="introduction">
-  {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j} className={part==='Nguyễn Thị Hà My'?'profileName':undefined}>{part}</strong>:part)}</p>)}
+  {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j} className={part==='Nguyen Thi Ha My'?'profileName':undefined}>{part}</strong>:part)}</p>)}
  </section>
 }
 const sections=['','/experience','/skills','/education']
