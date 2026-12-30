@@ -9,7 +9,7 @@ const timeline=[
  ]],
  ['2023 – 2024',[
   ['Jul – Oct 2023 & Aug – Nov 2024','NHẬT KÝ 2020: INFINITY (AJC)','Graphic Designer','design'],
-  ['Aug – Nov 2023 & Aug – Nov 2024','FPS 2023: HEALING ERA (AJC)','Event Operations','events','Organizing Committee']
+  ['Jul – Oct 2023','FPS 2023: HEALING ERA (AJC)','Event Operations','events','Organizing Committee']
  ]]
 ]
 
