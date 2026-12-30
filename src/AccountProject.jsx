@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import {Gallery} from './photos'
 
 const scope = [
@@ -12,7 +12,7 @@ const lessons = [
  ['Proactive communication builds trust', 'Raising platform restrictions, scope changes and urgent deadlines early gives clients time to make decisions and helps build lasting partnerships.'],
  ['Systematic tracking enables scale', 'With 70–85+ deliverables each month, I need to keep rate cards, SOWs, deadlines and payment records up to date so the team can track every commitment.']
 ]
-function Points({items}){
+export function Points({items}){
  return <ul>{items.map(([title,text])=><li key={title}><strong>{title}</strong> {text}</li>)}</ul>
 }
 export default function AccountProject(){

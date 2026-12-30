@@ -1,15 +1,15 @@
-﻿import AccountProject from './AccountProject'
+import CaseStudy,{portfolioItems} from './CaseStudy'
+import AccountProject from './AccountProject'
 import Contact,{Postmark} from './Contact'
 import Education from './Education'
 import Skills from './Skills'
 import Experience from './Experience'
 import {flushSync} from 'react-dom'
-import {Frame,Export,Gallery,slots} from './photos'
+import {Frame,Export,slots} from './photos'
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {copy} from './content'
 const between=(a,b)=>copy.split(a)[1].split(b)[0].trim(),
-projects=between('3. PORTFOLIO','4. CONTACT').split(/Project \d: /).slice(1),
 email='nguyenthihamy1824@gmail.com'
 const headings=['Overview','Key Responsibilities','Key Takeaway','Key Results','How I Built It','What I Designed','What I Did','Education','Tools','Personal Info']
 function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.includes(' — ')&&!l.includes(':')?'<h3>'+l+'</h3>':'<p>'+l.replace(/^([^:]+): /,'<b>$1</b> · ')+'</p>').join('')}
@@ -38,13 +38,10 @@ const slugs=['account','snapchat','design','events']
 function projectDetails(path){
  const i=slugs.indexOf(path.split('/')[1])
  if(!path.startsWith('portfolio/')||i<0)return null
- const [title,...lines]=projects[i].split('\n')
- return [title.replace(' -Snapchat',' · Snapchat'),lines.join('\n'),i]
+ return {index:i}
 }
 function Portfolio(){
- const items=['Account Executive|TVH Media','Organic Channel Growth|Snapchat · Baby Boo','Visual Design|Nhật Ký 20 & STV Club','Event Logistics|FPS Freshmen Welcome']
- return <><h2>Selected <i>work</i></h2><div className="cards">{items.map((item,i)=>{
- const [name,client]=item.split('|')
+ return <><h2>Selected <i>work</i></h2><div className="cards">{portfolioItems.map(([name,client],i)=>{
  return <div key={name} className="card"><Frame id={i+"-0"} label={slots[i][0]} shape="thumb"/><button className="row" onClick={()=>{location.hash='portfolio/'+slugs[i]}}><small>0{i+1}</small>
  <div><strong>{name}</strong><br/>{client}</div><span>↗</span></button></div>
  })}</div></>
@@ -62,7 +59,7 @@ function Details({data,close}){
   else end()
  }
  return <dialog ref={ref} onCancel={e=>{e.preventDefault();dismiss()}} onClose={close}><button className="close" aria-label="Close" onClick={dismiss}>×</button>
- {data[2]===0?<AccountProject/>:<section><h2>{data[0]}</h2>{data[2]!=null&&<Gallery index={data[2]}/>}<div dangerouslySetInnerHTML={{__html:format(data[1])}}/></section>}</dialog>
+ {data.index===0?<AccountProject/>:<CaseStudy index={data.index}/>}</dialog>
 }
 function Welcome(){
  return <div className="welcome">

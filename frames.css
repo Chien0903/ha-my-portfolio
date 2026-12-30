@@ -440,3 +440,25 @@ nav.siteNav{position:relative;padding-inline:max(3%,calc((100% - 1100px)/2));box
  .caseCompany{font-size:15px;padding-left:9px;white-space:nowrap}
  .caseLabel:after{display:none}
 }
+.showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;margin:18px 0}
+.showcase.group2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.showcase figure,.weekly{margin:0}
+.showcase figcaption{font:14px/1.48 Arial;color:#415876}
+.showcase strong{display:block;color:#25487d;margin:10px 0 5px;font-size:15px}
+.showcase img{object-fit:contain}
+.showcase .sky span{font-size:16px}
+.weekly{padding:18px;border:1px solid #abc6e9;border-radius:16px;background:#fffdf7}
+.weekly figcaption{font:22px Georgia;color:#345fa4}
+.weekly strong{display:block;font:14px Arial;color:#19665e;margin:5px 0 16px}
+.weekly div{display:grid;grid-template-columns:56px 1fr 54px;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.weekly span{height:13px;border-radius:0 10px 10px 0;background:#98b9e4}
+.weekly div:last-child span{background:#345fa4}
+.caseMetrics div:nth-child(odd){background:#e2edff}
+.caseMetrics div:nth-child(odd) b{color:#345fa4}
+@media(max-width:630px){
+ .showcase,.showcase.group2{grid-template-columns:1fr}
+ .showcase .phone{width:65%;max-width:215px;margin:auto}
+ .caseLabel strong{overflow-wrap:anywhere}
+ .accountCase h2{overflow-wrap:anywhere}
+}
+@media(max-width:360px){.caseMetrics{gap:6px}.caseMetrics div{padding:8px}.caseMetrics b{font-size:25px}.caseMeta{overflow-wrap:anywhere}}

@@ -49,7 +49,7 @@ export function Frame({id,label,shape='land'}){
  {url&&<button className="remove" aria-label={'Remove '+label} onClick={()=>update(undefined)}>×</button>}</>}
  </div>
 }
-export const slots=[['Campaign','Production','Report'],['Profile','Story','Insights'],['Poster','Artwork','Social post'],['Backstage','Team','Stage']]
+export const slots=[['Campaign','Production','Report'],['Profile','Story','Insights'],['Event cover'],['Stage']]
 export function Gallery({index}){
  return <div className={'gallery g'+index}>{slots[index].map((label,j)=><Frame key={label} id={index+'-'+j} label={label} shape={index===1?'phone':index===2?'poster':'land'}/>)}</div>
 }
