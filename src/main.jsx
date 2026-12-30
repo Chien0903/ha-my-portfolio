@@ -69,7 +69,7 @@ function Details({data,close}){
 function Welcome(){
  return <div className="welcome">
  <div className="ornament" aria-hidden="true"><span>✧</span></div>
- <h1 aria-label="Portfolio"><span>P</span>ortfolio</h1>
+ <h1>Portfolio</h1>
  <p className="signature">Nguyen Thi Ha My</p>
  <a className="btn primary" href="#home">Explore my portfolio　↗</a>
  </div>

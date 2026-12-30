@@ -37,7 +37,6 @@ article.welcome{padding:0;text-align:center}
 .ornament{display:flex;align-items:center;justify-content:center;gap:15px;font:34px Georgia;color:#749dde;margin-bottom:2vh}
 .ornament:before,.ornament:after{content:'';width:min(13vw,160px);height:1px;background:#a6c1e5}
 .welcome h1{font:normal min(17vw,24vh,230px)/1.15 'Times New Roman',serif;letter-spacing:-.07em;margin:1vh auto 2vh;text-shadow:0 .025em #dce9fb;padding-right:.12em}
-.welcome h1 span{font:normal 1.18em/.9 Vibes,cursive;letter-spacing:-.05em;color:#618bc7;display:inline-block;transform:translateY(.08em)}
 .welcome h1:before{font-size:.24em;left:-1.3em;top:.2em}
 .welcome h1:after{font-size:.28em;right:-1em;top:2em}
 .signature{margin-bottom:clamp(18px,3vh,32px);font:normal clamp(24px,2.3vw,37px) Georgia;color:#345fa4;letter-spacing:-.035em}
