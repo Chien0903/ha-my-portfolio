@@ -23,7 +23,7 @@ const listeners=new Set()
 function subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)}
 export function Frame({id,label,shape='land',children}){
  const input=useRef(null)
- const url=useSyncExternalStore(subscribe,()=>photos[id])
+ const url=useSyncExternalStore(subscribe,()=>photos[id]===undefined && shape==='phone' && id==='1-0' ? window.babyBoo : photos[id])
  function update(value){photos[id]=value??null;listeners.forEach(fn=>fn());save()}
  async function choose(e){
  const file=e.target.files[0]

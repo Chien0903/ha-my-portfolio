@@ -522,3 +522,4 @@ dialog.cvViewer{padding:0;width:min(880px,96vw);max-height:94dvh;border-radius:1
  .zoomTools{gap:0}
  .cvViewer header a{padding:9px}
 }
+.group1 .phone:has(img){background:#282828}.group1 .phone:has(img):after{display:none}
