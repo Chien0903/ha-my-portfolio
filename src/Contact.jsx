@@ -1,7 +1,7 @@
 ﻿import React from 'react'
 
 const facebook = 'ngxhmy'
-const phone = '0813317678'
+export const phone = '0813317678'
 
 export function Postmark(){
  return <svg className="postmark" viewBox="0 0 200 94" aria-hidden="true">

@@ -2,7 +2,7 @@ import CVViewer from './CVViewer'
 import Stamp from './Stamp'
 import CaseStudy,{portfolioItems} from './CaseStudy'
 import AccountProject from './AccountProject'
-import Contact,{Postmark} from './Contact'
+import Contact,{Postmark,phone} from './Contact'
 import Education from './Education'
 import Skills from './Skills'
 import Experience from './Experience'
@@ -149,9 +149,9 @@ function App(){
  </nav>
  <main className={opening.current?"opening":""}><article key={page} className={page}><Page openCV={openCV} email={email} path={path} show={(...args)=>set(args)}/></article></main>
  <footer className="siteFooter">
-  <small>© {new Date().getFullYear()} <span className="profileName">Nguyen Thi Ha My</span></small>
-  <span aria-hidden="true">✧</span>
-  <a href={'mailto:'+email}>Email me ↗</a>
+  <span className="profileName">Nguyễn Thị Hà My</span>
+  <a href={'tel:'+phone}>Phone: {phone}</a>
+  <a href={'mailto:'+email}>Email: {email}</a>
  </footer>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
