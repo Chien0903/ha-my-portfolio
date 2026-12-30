@@ -1,5 +1,4 @@
 ﻿import React from 'react'
-import {Gallery} from './photos'
 
 const scope = [
  ['Client Servicing & Briefing', 'I receive briefs from clients and agencies, recommend a mix of channels and platforms, and turn campaign requirements into clear production briefs.'],
@@ -37,8 +36,6 @@ export default function AccountProject(){
   <p>I managed delivery across Facebook, TikTok and YouTube, maintaining a consistent publishing schedule and client satisfaction across TVH Media’s core network.</p>
   <h4>Selected clients</h4>
   <p>I managed campaigns for Vingroup (VinFuture, Vinpearl, VinFast), Sun Group, Viettel, Vietnam Airlines, Vietjet Air, Honda, Omoda &amp; Jaecoo, Thế Giới Di Động, FPT Long Châu, VNVC, VTC Media, Vietlott and Neptune.</p>
-  <h3>Featured Deliverables</h3>
-  <Gallery index={0}/>
   <h3>Key Takeaways</h3>
   <Points items={lessons}/>
  </section>
