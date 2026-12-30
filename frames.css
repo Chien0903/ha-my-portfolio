@@ -398,6 +398,7 @@ nav.siteNav{position:relative;padding-inline:max(3%,calc((100% - 1100px)/2));box
 .siteNav .siteLinks{gap:0}
 .siteNav .siteLinks a{padding:0 clamp(14px,2vw,30px);font-size:20px}
 .siteNav .siteLinks a,.siteNav .navCV{font-family:Georgia,serif;font-weight:400}
+.siteNav .navCV{font-weight:700}
 .siteNav .siteLinks a+a{border-left:1px solid #9db9df}
 .siteNav .siteLinks a:is(.on,:hover){text-decoration:underline;text-underline-offset:7px}
 .siteNav .siteLinks a.on{font-style:italic}
