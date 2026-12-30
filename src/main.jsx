@@ -16,21 +16,21 @@ email='nguyenthihamy1824@gmail.com'
 const headings=['Overview','Key Responsibilities','Key Takeaway','Key Results','How I Built It','What I Designed','What I Did','Education','Tools','Personal Info']
 function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.includes(' — ')&&!l.includes(':')?'<h3>'+l+'</h3>':'<p>'+l.replace(/^([^:]+): /,'<b>$1</b> · ')+'</p>').join('')}
 const introduction=between('Introduction','Work Experience')
-function Home({openCV}){return <div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
+function Home({openCV}){return <div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi Ha My</h1>
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
 <div className="buttons"><a className="btn" href="#about">About Me ↗</a><a className="btn primary" href="#portfolio">View Portfolio ↗</a></div>
 </div></div>}
 function Introduction(){
  const [text,info]=introduction.split('Personal Info')
  return <section className="introduction">
-  {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j}>{part}</strong>:part)}</p>)}
+  {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j} className={part==='Nguyen Thi Ha My'?'profileName':undefined}>{part}</strong>:part)}</p>)}
   <div className="personalNote" dangerouslySetInnerHTML={{__html:format('Personal Info'+info)}}/>
  </section>
 }
 const sections=['','/experience','/skills','/education']
 function About({path}){
  const index=Math.max(0,sections.indexOf(path.slice(5)))
- return <><header className="aboutHead"><svg className="flight" viewBox="0 0 150 56" aria-hidden="true"><path d="M3 35Q45 52 62 31C87 0 36 9 55 31Q76 52 118 18" stroke="#7196ca" strokeDasharray="4 4" strokeWidth="1.5" fill="none"/><path d="M110 12l35-9-15 29-5-12-8 3 2-6 19-11-21 9Z" fill="#537eb9"/></svg><h2>About <i>me</i></h2><Postmark/></header>
+ return <><header className="aboutHead"><svg className="flight" viewBox="0 0 150 56" aria-hidden="true"><path d="M3 35Q45 52 62 31C87 0 36 9 55 31Q76 52 118 18" stroke="#7196ca" strokeDasharray="4 4" strokeWidth="1.5" fill="none"/><path d="M110 12l35-9-15 29-5-12-8 3 2-6 19-11-21 9Z" fill="#537eb9"/></svg><h2>About me</h2><Postmark/></header>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>{location.hash="about"+sections[i]}}>{t}</button>)}</div>
  <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:index===1?<Experience/>:index===2?<Skills/>:<Education/>}</div></>
@@ -42,9 +42,10 @@ function projectDetails(path){
  return {index:i}
 }
 function Portfolio(){
- return <><h2>Selected <i>work</i></h2><div className="cards">{portfolioItems.map(([name,client],i)=>{
+ return <><h2>Selected work</h2><div className="cards">{portfolioItems.map(([name,client],i)=>{
  return <div key={name} className="workCard">
-  <Frame id={i+"-0"} label={slots[i][0]} shape="stamp"><Stamp index={i}/></Frame>
+  {i===3 ? <div className="frame stamp"><img src={window.fps[0]} alt="FPS 2023: Healing Era" style={{objectFit:'contain'}}/></div> :
+   <Frame id={i+"-0"} label={slots[i][0]} shape="stamp"><Stamp index={i}/></Frame>}
   <a className="workLink" href={'#portfolio/'+slugs[i]}>
    <div className="workNo">0{i+1}</div>
    <strong>{name}</strong><span>{client}</span>
@@ -150,6 +151,11 @@ function App(){
   </button></div>
  </nav>
  <main className={opening.current?"opening":""}><article key={page} className={page}><Page openCV={openCV} email={email} path={path} show={(...args)=>set(args)}/></article></main>
+ <footer className="siteFooter">
+  <small>© {new Date().getFullYear()} <span className="profileName">Nguyen Thi Ha My</span></small>
+  <span aria-hidden="true">✧</span>
+  <a href={'mailto:'+email}>Email me ↗</a>
+ </footer>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
  </svg></div>

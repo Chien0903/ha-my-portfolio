@@ -50,8 +50,6 @@ const studies=[null,{
  ['Teaser','Mystery Teaser Poster','A pre-show poster designed to spark curiosity about Grand Music Night.'],
  ['Student life','Relatable Student Series','A carousel comparing life as a freshman with the experiences of upperclassmen, inviting comments and shares.'],
  ['Moment Day','Companion Activity: Moment Day','A visual guide to the signature activity leading up to the concert.'],
- ['Countdown','Countdown & Result Announcement','Milestone graphics counting down to Grand Music Night and announcing activity winners.'],
- ['Design team','Behind the Scenes & Design Team','Working with the organizing committee and the design team behind Nhật ký 2020: Infinity.']
  ],
  lessons:[
  ['Visuals build momentum','A mystery teaser gives students a question to ask. A countdown gives them a date to remember. I learned to plan each visual around the response we wanted at that stage.'],
@@ -74,11 +72,6 @@ const studies=[null,{
  ['Full-house execution','I supported the event from setup to teardown in a full auditorium of students, university leaders, sponsors and media partners.'],
  ['Team coordination','Close communication between organizing teams kept the main show on schedule and stage transitions smooth.']
  ],
- cards:[
- ['Stage','Main Auditorium & Stage Setup','The full auditorium, main stage, VIP and delegate seating and sponsor backdrop for FPS 2023: Healing Era.'],
- ['Operations','On-Site Operations & Coordination','Behind the scenes as the operations team coordinated the live show.'],
- ['Committee','Organizing Committee Moments','Celebrating the event with the FPS 2023: Healing Era organizing committee.']
- ],
  lessons:[
  ['Preparation keeps the team calm','Detailed checklists and contingency plans gave us a starting point when a last-minute change affected the show.'],
  ['Real-time communication matters','A clear cue between backstage, technical and front-of-house teams could make the difference between a smooth transition and a visible delay.'],
@@ -93,6 +86,34 @@ function Growth(){
  </figure>
 }
 export const portfolioItems=[['Account Executive','TVH Media'],...studies.slice(1).map(s=>[s.role,s.name])]
+function StudentGallery(){
+ const dialog=React.useRef(null)
+ const start=React.useRef(null)
+ const [slide,setSlide]=React.useState(0)
+ const [cover,...photos]=window.students
+ const move=delta=>setSlide(i=>(i+delta+photos.length)%photos.length)
+ return <>
+  <button className="frame studentCover" aria-haspopup="dialog" aria-label="View Relatable Student Series" onClick={()=>{setSlide(0);dialog.current.showModal()}}>
+   <img src={cover} alt="Relatable Student Series"/>
+   <span>View {photos.length} photos ↗</span>
+  </button>
+  <dialog className="cvViewer studentViewer" ref={dialog} aria-label="Relatable Student Series"
+   onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
+   onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
+   <header><strong>Relatable Student Series</strong>
+    <div className="zoomTools">
+     <button aria-label="Previous photo" onClick={()=>move(-1)}>‹</button>
+     <span aria-live="polite">{slide+1} / {photos.length}</span>
+     <button aria-label="Next photo" onClick={()=>move(1)}>›</button>
+    </div>
+    <button aria-label="Close gallery" onClick={()=>dialog.current.close()}>×</button>
+   </header>
+   <img src={photos[slide]} alt={'Student life '+(slide+1)}
+    onTouchStart={e=>{start.current=e.touches[0].clientX}}
+    onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>45)move(dx<0?1:-1)}}/>
+  </dialog>
+ </>
+}
 export default function CaseStudy({index}){
  const s=studies[index]
  return <section className="accountCase">
@@ -105,9 +126,14 @@ export default function CaseStudy({index}){
   {index===1&&<Growth/>}
   <Points items={s.results}/>
   <h3>Featured Deliverables{index===3?' & Event Highlights':''}</h3>
-  <div className={'showcase group'+index}>{s.cards.map(([label,title,caption],j)=>
-   <figure key={title}><Frame id={index+'-'+j} shape={index===1?'phone':index===2&&j!==0&&j!==5?'poster':'land'} label={label}/>
+  <div className={'showcase group'+index}>{index===3 ? window.fps.map((src,i)=>
+   <img key={i} src={src} alt={'FPS 2023: Healing Era – '+(i+1)} style={{width:'100%',borderRadius:10}}/>) : s.cards.map(([label,title,caption],j)=>
+   <figure key={title}>{index===2&&j===2?<StudentGallery/>:<Frame id={index+'-'+j} shape={index===1?'phone':index===2&&j!==0?'poster':'land'} label={label}/>}
    <figcaption><strong>{title}</strong>{caption}</figcaption></figure>)}</div>
+  {index===1&&<figure style={{margin:0}}>
+   <img src={window.annPhoto} alt="Receiving the Outstanding Employee award at TVH Media" style={{display:'block',width:'100%',height:'auto',borderRadius:10}}/>
+   <figcaption style={{marginTop:10,textAlign:'center',font:'bold 18px/1.4 Arial, sans-serif',color:'#25487d'}}>TVH Media awarded me Outstanding Employee – Top Views of the Year.</figcaption>
+  </figure>}
   <h3>Key Takeaways</h3><Points items={s.lessons}/>
  </section>
 }

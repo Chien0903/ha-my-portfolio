@@ -23,7 +23,7 @@ const listeners=new Set()
 function subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)}
 export function Frame({id,label,shape='land',children}){
  const input=useRef(null)
- const defaultPhoto=shape==='phone' ? {'1-0':window.babyBoo,'1-1':window.spotlight,'1-2':window.babyInsights}[id] : undefined
+ const defaultPhoto={'2-0':window.eventCover,'2-1':window.mysteryTeaser,'2-3':window.momentDay,'1-0':window.babyBoo,'1-1':window.spotlight,'1-2':window.babyInsights}[id]
  const url=useSyncExternalStore(subscribe,()=>photos[id]===undefined ? defaultPhoto : photos[id])
  function update(value){photos[id]=value??null;listeners.forEach(fn=>fn());save()}
  async function choose(e){
@@ -43,7 +43,7 @@ export function Frame({id,label,shape='land',children}){
  }catch{alert('Không đọc được ảnh. Hãy chọn ảnh JPG, PNG hoặc WebP.')}
  }
 
- return <div className={'frame '+shape}>
+ return <div className={'frame '+shape+(id==='2-0'?' eventCover':'')} style={id==='2-1' && url ? {aspectRatio:'1 / 1'} : undefined}>
  {url?<img src={url} alt={label}/>:children||<div className="sky"><span>{!published&&'＋ '}{label}</span></div>}
  {!published&&<><input hidden ref={input} type="file" accept="image/jpeg,image/png,image/webp" onChange={choose}/>
  <button className="pick" aria-label={'Choose '+label} title={'Chọn ảnh · '+label} onClick={()=>input.current.click()}/>

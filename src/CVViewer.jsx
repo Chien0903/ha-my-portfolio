@@ -11,7 +11,7 @@ export default function CVViewer({onClose}){
  return <dialog className="cvViewer" ref={ref} onClose={onClose} aria-label="Nguyễn Thị Hà My — CV"
   onClick={e=>{if(e.target===ref.current)ref.current.close()}}>
   <header>
-   <strong>Nguyễn Thị Hà My</strong>
+   <strong className="profileName">Nguyễn Thị Hà My</strong>
    <div className="zoomTools">
     <button aria-label="Zoom out" disabled={zoom===100} onClick={()=>setZoom(zoom-25)}>−</button>
     <button aria-label="Fit to width" onClick={()=>setZoom(100)}>{zoom}%</button>

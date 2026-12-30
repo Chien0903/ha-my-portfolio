@@ -1,5 +1,25 @@
 ﻿import React from 'react'
 
+const sheet = 'https://docs.google.com/spreadsheets/d/1jWuYEIEMyLLUdTYGHqCq3SjoZAb6e94N5MO9pClx_GU/'
+function ReportViewer(){
+ const dialog = React.useRef(null)
+ const [active,setActive] = React.useState(false)
+ return <>
+  <button className="viewReport" aria-haspopup="dialog" onClick={()=>{
+   setActive(true)
+   dialog.current.showModal()
+  }}>View Report</button>
+  <dialog className="cvViewer reportViewer" ref={dialog} aria-label="Work Report"
+   onClose={()=>setActive(false)} onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
+   <header>
+    <strong>Work Report</strong>
+    <a href={sheet+'edit?gid=0#gid=0'} target="_blank" rel="noopener noreferrer">Open in Google Sheets ↗</a>
+    <button aria-label="Close report" onClick={()=>dialog.current.close()}>×</button>
+   </header>
+   {active&&<iframe title="Report Công Việc" src={sheet+'preview?gid=0'} referrerPolicy="no-referrer"/>}
+  </dialog>
+ </>
+}
 const scope = [
  ['Client Servicing & Briefing', 'I receive briefs from clients and agencies, recommend a mix of channels and platforms, and turn campaign requirements into clear production briefs.'],
  ['Commercial & Documentation', 'I prepare rate cards, quotations, Statements of Work (SOW) and contracts. I track deliverables, invoices and client payments.'],
@@ -28,6 +48,7 @@ export default function AccountProject(){
   <p>As the main contact between clients and production teams, I keep the message consistent, protect brand safety and make sure content goes live on time.</p>
   <h3>Scope of Work (SOW)</h3>
   <Points items={scope}/>
+  <ReportViewer/>
   <h3>Key Achievements &amp; Results</h3>
   <div className="caseMetrics">
    <div><b>70–85+</b>social deliverables per month</div>
@@ -35,6 +56,10 @@ export default function AccountProject(){
   </div>
   <p>I managed delivery across Facebook, TikTok and YouTube, maintaining a consistent publishing schedule and client satisfaction across TVH Media’s core network.</p>
   <h4>Selected clients</h4>
+  <div className="clientLogos">
+   {['Vingroup','VinFuture','Vinpearl','VinFast','Sun Group','Viettel','Vietnam Airlines','Vietjet Air','Honda','Omoda & Jaecoo','Thế Giới Di Động','FPT Long Châu','VNVC','VTC Media','Vietlott','Neptune'].map((name,i)=>
+    <div key={name}>{window.clientIcons[i]&&<img src={window.clientIcons[i]} alt=""/>}{name}</div>)}
+  </div>
   <p>I managed campaigns for Vingroup (VinFuture, Vinpearl, VinFast), Sun Group, Viettel, Vietnam Airlines, Vietjet Air, Honda, Omoda &amp; Jaecoo, Thế Giới Di Động, FPT Long Châu, VNVC, VTC Media, Vietlott and Neptune.</p>
   <h3>Key Takeaways</h3>
   <Points items={lessons}/>

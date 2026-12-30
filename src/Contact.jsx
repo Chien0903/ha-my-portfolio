@@ -30,7 +30,6 @@ function ChannelIcon({type}){
 
 export default function Contact({email}){
  return <>
- <header className="mailHead"><span>Nguyen Thi Ha My</span><i/><Postmark/></header>
  <div className="contactLayout">
   <div className="seal">
    <h2 aria-label="Contact information">
@@ -39,12 +38,16 @@ export default function Contact({email}){
      <text><textPath href="#ring" textLength="754" lengthAdjust="spacing">CONTACT ✧ INFORMATION ✧ </textPath></text>
     </svg>
    </h2>
-   <p>Let’s<br/><i>connect</i></p>
+   <p>Let’s<br/>connect</p>
   </div>
   <div className="contactList">
-   <a className="contactCard" href={'https://www.facebook.com/'+facebook} target="_blank" rel="noopener noreferrer">
-    <ChannelIcon type="profile"/><strong>Profile</strong><span><b className="fb">f</b>Facebook</span><span aria-hidden="true">↗</span>
-   </a>
+   <div className="contactCard">
+    <ChannelIcon type="profile"/><strong>Profiles</strong>
+    <div className="socialLinks">
+     <a href="https://www.linkedin.com/in/th%E1%BB%8B-h%C3%A0-my-nguy%E1%BB%85n-70a988412/" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">in</b>LinkedIn ↗</a>
+     <a href={'https://www.facebook.com/'+facebook} target="_blank" rel="noopener noreferrer"><b className="fb" aria-hidden="true">f</b>Facebook ↗</a>
+    </div>
+   </div>
    <div className="contactCard">
     <ChannelIcon type="phone"/><strong>Phone / Zalo</strong>
     <span className="phoneLinks"><a href={'tel:+84'+phone.slice(1)}>{phone}</a><a href={'https://zalo.me/'+phone} target="_blank" rel="noopener noreferrer">Zalo ↗</a></span>
