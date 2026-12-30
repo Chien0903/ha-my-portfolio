@@ -185,9 +185,9 @@ article{animation:none}
 .skillGroups{display:grid;grid-template-columns:1fr 1fr;margin:4vh auto 2vh}
 .skillGroups section{margin:0;padding-right:clamp(16px,2vw,32px);--pill:#e0ebfb}
 .skillGroups section+section{border-left:1px solid #9cb7da;padding:0 0 0 clamp(16px,2vw,32px);--pill:#dff2ed}
-.skillGroups h3{margin:0 0 18px;color:#21385b;font:700 clamp(17px,1.45vw,21px)/1.25 "Times New Roman", Times, serif;letter-spacing:.035em;text-transform:none}
+.skillGroups h3{margin:0 0 18px;color:#21385b;font:700 clamp(17px,1.45vw,21px)/1.25 Arial,sans-serif;text-transform:none}
 .skillGroups ul{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;margin:0;padding:0;list-style:none}
-.skillGroups li{display:grid;place-items:center;text-align:center;background:var(--pill);border-radius:40px;padding:10px 12px;font:500 14px/1.32 "Times New Roman", Times, serif;text-wrap:balance}
+.skillGroups li{display:grid;place-items:center;text-align:center;background:var(--pill);border-radius:40px;padding:10px 12px;font:400 15px/1.32 Arial,sans-serif;text-wrap:balance}
 @media(max-width:950px){
  .skillGroups{grid-template-columns:1fr;max-width:570px;margin:20px auto 0}
  .skillGroups section{padding:0}
@@ -396,7 +396,8 @@ nav.siteNav{position:relative;padding-inline:max(3%,calc((100% - 1100px)/2));box
 .siteLinks a,.siteLinks a:hover{border:none;font-weight:500}
 .siteNav .navCV:not(:hover){background:transparent;border-color:#517ab5}
 .siteNav .siteLinks{gap:0}
-.siteNav .siteLinks a{padding:0 clamp(14px,2vw,30px);font:20px Georgia,serif}
+.siteNav .siteLinks a{padding:0 clamp(14px,2vw,30px);font-size:20px}
+.siteNav .siteLinks a,.siteNav .navCV{font-family:Georgia,serif;font-weight:400}
 .siteNav .siteLinks a+a{border-left:1px solid #9db9df}
 .siteNav .siteLinks a:is(.on,:hover){text-decoration:underline;text-underline-offset:7px}
 .siteNav .siteLinks a.on{font-style:italic}
