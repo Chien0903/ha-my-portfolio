@@ -1,4 +1,5 @@
-﻿import Stamp from './Stamp'
+import CVViewer from './CVViewer'
+import Stamp from './Stamp'
 import CaseStudy,{portfolioItems} from './CaseStudy'
 import AccountProject from './AccountProject'
 import Contact,{Postmark} from './Contact'
@@ -15,10 +16,9 @@ email='nguyenthihamy1824@gmail.com'
 const headings=['Overview','Key Responsibilities','Key Takeaway','Key Results','How I Built It','What I Designed','What I Did','Education','Tools','Personal Info']
 function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.includes(' — ')&&!l.includes(':')?'<h3>'+l+'</h3>':'<p>'+l.replace(/^([^:]+): /,'<b>$1</b> · ')+'</p>').join('')}
 const introduction=between('Introduction','Work Experience')
-function CV(){return <a className="btn" href={window.cvFile} download="Ha-My-CV.pdf">Download CV ↓</a>}
-function Home(){return <div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
+function Home({openCV}){return <div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
-<div className="buttons"><a className="btn primary" href="#portfolio">View Portfolio ↗</a><CV/></div>
+<div className="buttons"><a className="btn" href="#about">About Me</a><a className="btn primary" href="#portfolio">View Portfolio ↗</a></div>
 </div></div>}
 function Introduction(){
  const [text,info]=introduction.split('Personal Info')
@@ -139,18 +139,21 @@ function App(){
   window.addEventListener('hashchange',change)
   return ()=>{stop();window.removeEventListener('hashchange',change)}
  },[])
+ const [cvOpen,setCVOpen]=useState(false)
+ const openCV=()=>setCVOpen(true)
  const Page=pages[page]||Welcome
  return <><nav className="siteNav" aria-label="Main">
   <a className="brandLink" href="#welcome" aria-label="Back to cover" title="Back to cover">✧</a>
   <div className="siteLinks">{Object.keys(pages).map((key,i)=><a key={key} href={'#'+key} aria-current={key===page?'page':undefined} className={key===page?'on':''}>{['Home','About me','Portfolio','Contact'][i]}</a>)}</div>
-  <div className="navActions"><Export/><a className="navCV" href={window.cvFile} download="Ha-My-CV.pdf" title="Download CV" aria-label="Download CV">
-   <span>Download CV</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-  </a></div>
+  <div className="navActions"><Export/><button className="navCV" onClick={openCV} title="View CV" aria-haspopup="dialog" aria-label="View CV">
+   <span>View CV</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg>
+  </button></div>
  </nav>
- <main className={opening.current?"opening":""}><article key={page} className={page}><Page email={email} path={path} show={(...args)=>set(args)}/></article></main>
+ <main className={opening.current?"opening":""}><article key={page} className={page}><Page openCV={openCV} email={email} path={path} show={(...args)=>set(args)}/></article></main>
  <div className="tide" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
  <path fill="#fffcef"/><path fill="#91b5e4"/><path fill="#d6e5fa"/>
  </svg></div>
+ {cvOpen&&<CVViewer onClose={()=>setCVOpen(false)}/>}
  {details&&<Details data={details} close={close}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)
