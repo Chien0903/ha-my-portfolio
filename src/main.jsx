@@ -40,7 +40,7 @@ function projectDetails(path){
 function Portfolio(){
  return <><h2>Selected work</h2><div className="cards">{portfolioItems.map(([name,client],i)=>{
  return <div key={name} className="workCard">
-  {i===3 ? <div className="frame stamp"><img src={window.fps[0]} alt="FPS 2023: Healing Era" style={{objectFit:'contain'}}/></div> :
+  {i===1 || i===3 ? <div className="frame stamp"><img src={i===1 ? window.annPhoto : window.fps[0]} alt={client} style={{objectFit:'contain'}}/></div> :
    <Frame id={i+"-0"} label={slots[i][0]} shape="stamp"><Stamp index={i}/></Frame>}
   <a className="workLink" href={'#portfolio/'+slugs[i]}>
    <div className="workNo">0{i+1}</div>
