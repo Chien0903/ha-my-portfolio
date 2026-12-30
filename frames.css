@@ -1,7 +1,7 @@
 ﻿.export{position:absolute;right:2vw;font-size:12px;border:1px solid #aec3e1;padding:5px 10px;border-radius:16px}
 .cover,.profile:has(.frame){display:grid;grid-template-columns:32% 1fr;align-items:center;gap:5%}
 .cover{margin:2vh 0}.cover h1{font-size:clamp(40px,5.1vw,72px)}.cover .intro{font-size:clamp(24px,2.5vw,40px)}
-.cover .lead{font-size:clamp(19px,1.8vw,26px)}.cover .bio{font-size:15px}.home .buttons{margin-bottom:0}
+.cover .bio{font-size:15px}.home .buttons{margin-bottom:0}
 .print{transform:rotate(-4deg);background:white;padding:12px 12px 36px;box-shadow:0 9px 22px #304b7830,0 0 0 1px #dae0e6;position:relative}
 .print:after{content:'';position:absolute;top:-12px;left:29%;width:42%;height:30px;background:repeating-linear-gradient(90deg,#acc8eaab 0 8px,#d8e7f8aa 8px 16px);transform:rotate(8deg);pointer-events:none}
 .frame{position:relative;overflow:hidden;isolation:isolate;background:#d8e8fa;border-radius:10px;aspect-ratio:4/3}
@@ -119,7 +119,8 @@ article{animation:none}
  .opening .btn:focus-visible{animation:none}
 }
 
-.introduction,.cover .lead,.cover .bio{font-family:Arial,sans-serif;letter-spacing:normal}
+.introduction,.cover .bio{font-family:Arial,sans-serif;letter-spacing:normal}
+.cover .bio{text-align:left;margin-top:0}
 .introduction strong{color:#233f6e}
 .introduction p{margin:0 0 1em}
 @media(min-width:851px){
@@ -181,7 +182,7 @@ article{animation:none}
  .year{padding-block:9px}
  .year span{font-size:11px}
 }
-.introduction > p{text-align:justify;text-align-last:left;hyphens:auto}
+.introduction > p{text-align:justify;text-align-last:left;hyphens:none}
 
 .skillGroups{display:grid;grid-template-columns:1fr 1fr;margin:4vh auto 2vh}
 .skillGroups section{margin:0;padding-right:clamp(16px,2vw,32px);--pill:#e0ebfb}
