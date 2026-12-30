@@ -149,7 +149,7 @@ function App(){
  </nav>
  <main className={opening.current?"opening":""}><article key={page} className={page}><Page openCV={openCV} email={email} path={path} show={(...args)=>set(args)}/></article></main>
  <footer className="siteFooter">
-  <span className="profileName">Nguyễn Thị Hà My</span>
+  <span className="footerName">Nguyen Thi Ha My</span>
   <a href={'tel:'+phone}>Phone: {phone}</a>
   <a href={'mailto:'+email}>Email: {email}</a>
  </footer>
