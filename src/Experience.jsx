@@ -7,9 +7,9 @@ const timeline=[
  ['2025',[
   ['Apr 2025 – Apr 2026','TVH MEDIA','Social Media Content','snapchat','Snapchat Baby Boo']
  ]],
- ['2023 – 2024',[
-  ['Jul – Oct 2023 & Aug – Nov 2024','NHẬT KÝ 2020: INFINITY (AJC)','Graphic Designer','design'],
-  ['Jul – Oct 2023','FPS 2023: HEALING ERA (AJC)','Event Operations','events','Organizing Committee']
+ ['2023',[
+  ['Jul – Oct 2023','NHẬT KÝ 2020: INFINITY (AJC)','Graphic Designer','design'],
+  ['Aug – Nov 2023','FPS 2023: HEALING ERA (AJC)','Event Operations','events','Organizing Committee']
  ]]
 ]
 
