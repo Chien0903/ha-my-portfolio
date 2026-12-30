@@ -3,7 +3,7 @@ import {Frame} from './photos'
 import {Points} from './AccountProject'
 
 const studies=[null,{
- role:'Social Media Content', org:'TVH Media', name:'Snapchat · Baby Boo',
+ role:'Social Media Content', org:'TVH Media', name:'TVH Media',
  title:'Snapchat Channel Building & Growth (US Market)',
  meta:'Baby Boo (@baby_boo2027088) · Apr 2025 – Apr 2026',
  context:'When TVH Media expanded into international short-form video, we launched Baby Boo for US viewers on Snapchat Spotlight. I started with a new Creator channel and a goal of getting people to watch, come back and follow without paid promotion.',

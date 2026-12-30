@@ -18,7 +18,7 @@ function format(t){return t.trim().split('\n').map(l=>headings.includes(l)||l.in
 const introduction=between('Introduction','Work Experience')
 function Home({openCV}){return <div className="cover"><div className="print"><Frame id="cover" label="Portrait" shape="portrait"/></div><div><div className="intro">Hello, my name is</div><h1>Nguyen Thi <i>Ha My</i></h1>
 <p className="lead">{between('Headline:','Short Intro:')}</p><p className="bio">{between('Short Intro:','Buttons:')}</p>
-<div className="buttons"><a className="btn" href="#about">About Me</a><a className="btn primary" href="#portfolio">View Portfolio ↗</a></div>
+<div className="buttons"><a className="btn" href="#about">About Me ↗</a><a className="btn primary" href="#portfolio">View Portfolio ↗</a></div>
 </div></div>}
 function Introduction(){
  const [text,info]=introduction.split('Personal Info')
