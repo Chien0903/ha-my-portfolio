@@ -1,0 +1,41 @@
+﻿import React from 'react'
+import {Gallery} from './photos'
+
+const scope = [
+ ['Client Servicing & Briefing', 'I receive briefs from clients and agencies, recommend a mix of channels and platforms, and turn campaign requirements into clear production briefs.'],
+ ['Commercial & Documentation', 'I prepare rate cards, quotations, Statements of Work (SOW) and contracts. I track deliverables, invoices and client payments.'],
+ ['Campaign Execution & QC', 'I coordinate schedules with writers, editors and on-camera talent. I review scripts and final assets against brand guidelines and platform policies.'],
+ ['Reporting & Issue Resolution', 'I deliver post-campaign reports, coordinate client revisions and handle urgent changes to the publishing schedule.']
+]
+const lessons = [
+ ['Clarity upfront prevents rework', 'A precise internal brief helps the team understand what the client expects, reduces revision rounds and protects tight publishing deadlines.'],
+ ['Proactive communication builds trust', 'Raising platform restrictions, scope changes and urgent deadlines early gives clients time to make decisions and helps build lasting partnerships.'],
+ ['Systematic tracking enables scale', 'With 70–85+ deliverables each month, I need to keep rate cards, SOWs, deadlines and payment records up to date so the team can track every commitment.']
+]
+function Points({items}){
+ return <ul>{items.map(([title,text])=><li key={title}><strong>{title}</strong> {text}</li>)}</ul>
+}
+export default function AccountProject(){
+ return <section className="accountCase">
+  <small>01　/　Account Executive · TVH Media</small>
+  <h2>Multi-Platform Social Media Campaign Management</h2>
+  <p className="caseMeta">TVH Media　·　Account Executive　·　May 2026 – Present</p>
+  <h3>Context</h3>
+  <p>TVH Media operates a network of high-reach channels including <strong>Tuyền Văn Hóa, TVH News, TVH Xã Hội and Bóng Đá</strong> across Facebook, TikTok and YouTube. Brands and agencies need to reach audiences on several platforms at short notice.</p>
+  <p>As the main contact between clients and production teams, I keep the message consistent, protect brand safety and make sure content goes live on time.</p>
+  <h3>Scope of Work (SOW)</h3>
+  <Points items={scope}/>
+  <h3>Key Achievements &amp; Results</h3>
+  <div className="caseMetrics">
+   <div><b>70–85+</b>social deliverables per month</div>
+   <div><b>230+</b>posts and videos published in Q4 2026</div>
+  </div>
+  <p>I managed delivery across Facebook, TikTok and YouTube, maintaining a consistent publishing schedule and client satisfaction across TVH Media’s core network.</p>
+  <h4>Selected clients</h4>
+  <p>I managed campaigns for Vingroup (VinFuture, Vinpearl, VinFast), Sun Group, Viettel, Vietnam Airlines, Vietjet Air, Honda, Omoda &amp; Jaecoo, Thế Giới Di Động, FPT Long Châu, VNVC, VTC Media, Vietlott and Neptune.</p>
+  <h3>Featured Deliverables</h3>
+  <Gallery index={0}/>
+  <h3>Key Takeaways</h3>
+  <Points items={lessons}/>
+ </section>
+}

@@ -2,7 +2,7 @@
 
 const timeline=[
  ['2026',[
-  ['Jun 2026 – Present','TVH MEDIA','Account Executive','account']
+  ['May 2026 – Present','TVH MEDIA','Account Executive','account']
  ]],
  ['2025',[
   ['Jun 2025 – May 2026','TVH MEDIA','Social Media Content','snapchat','Snapchat Baby Boo']

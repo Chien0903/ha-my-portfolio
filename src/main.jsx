@@ -1,4 +1,5 @@
-﻿import Contact,{Postmark} from './Contact'
+﻿import AccountProject from './AccountProject'
+import Contact,{Postmark} from './Contact'
 import Education from './Education'
 import Skills from './Skills'
 import Experience from './Experience'
@@ -61,7 +62,7 @@ function Details({data,close}){
   else end()
  }
  return <dialog ref={ref} onCancel={e=>{e.preventDefault();dismiss()}} onClose={close}><button className="close" aria-label="Close" onClick={dismiss}>×</button>
- <section><h2>{data[0]}</h2>{data[2]!=null&&<Gallery index={data[2]}/>}<div dangerouslySetInnerHTML={{__html:format(data[1])}}/></section></dialog>
+ {data[2]===0?<AccountProject/>:<section><h2>{data[0]}</h2>{data[2]!=null&&<Gallery index={data[2]}/>}<div dangerouslySetInnerHTML={{__html:format(data[1])}}/></section>}</dialog>
 }
 function Welcome(){
  return <div className="welcome">

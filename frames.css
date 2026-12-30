@@ -408,3 +408,22 @@ nav.siteNav{position:relative;padding-inline:max(3%,calc((100% - 1100px)/2));box
  nav.siteNav{padding-inline:2vw}
  .siteNav .siteLinks a{font-size:clamp(12px,3.5vw,17px);padding:0 1.8vw}
 }
+
+.accountCase h2{font-size:clamp(31px,4vw,48px);margin:12px 0;text-align:left}
+.accountCase .caseMeta{color:#385f92;font-size:15px}
+.accountCase h3{border-top:1px dashed #adc5e6;padding-top:18px;margin:24px 0 12px}
+.accountCase h4,.accountCase li strong{color:#30548c;display:block;margin:0 0 4px}
+.accountCase ul{padding-left:20px}
+.accountCase li{margin-bottom:15px;padding-left:4px}
+.accountCase li::marker{color:#729bd5}
+.caseMetrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.caseMetrics div{padding:16px;border-radius:14px;background:#e2edff;font-size:14px}
+.caseMetrics div+div{background:#def4ed}
+.caseMetrics b{display:block;font:normal clamp(30px,4vw,44px) Georgia;margin-bottom:5px}
+.caseMetrics div+div b{color:#19665e}
+@media(max-width:540px){
+ .accountCase small{font-size:10px;letter-spacing:.04em}
+ .caseMetrics div{padding:10px;font-size:12px}
+ .accountCase .gallery{grid-template-columns:1fr}
+ .accountCase .gallery .sky span{font-size:17px}
+}
