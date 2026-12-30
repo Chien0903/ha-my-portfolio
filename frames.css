@@ -420,6 +420,7 @@ nav.siteNav{position:relative;padding-inline:max(3%,calc((100% - 1100px)/2));box
 .accountCase li{margin-bottom:15px;padding-left:4px}
 .accountCase li::marker{color:#729bd5}
 .caseMetrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.caseMetrics>div:only-child{grid-column:1/-1}
 .caseMetrics div{padding:16px;border-radius:14px;background:#e2edff;font-size:14px}
 .caseMetrics div+div{background:#def4ed}
 .caseMetrics b{display:block;font:normal clamp(30px,4vw,44px) Georgia;margin-bottom:5px}

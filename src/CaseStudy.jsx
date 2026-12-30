@@ -67,7 +67,7 @@ const studies=[null,{
  ['Issue Resolution','I watched for bottlenecks and adjusted to schedule changes to keep the audience experience running smoothly.'],
  ['Post-Event Wrap-Up','I oversaw teardown, checked returned equipment against the inventory and reconciled the logistics records.']
  ],
- metrics:[['4 months','of preparation across committee teams'],['0','major operational disruptions during the show']],
+ metrics:[['4 months','of preparation across committee teams']],
  results:[
  ['Full-house execution','I supported the event from setup to teardown in a full auditorium of students, university leaders, sponsors and media partners.'],
  ['Team coordination','Close communication between organizing teams kept the main show on schedule and stage transitions smooth.']
