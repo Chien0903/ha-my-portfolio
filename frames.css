@@ -399,13 +399,13 @@ nav.siteNav{position:relative;padding-inline:max(3%,calc((100% - 1100px)/2));box
 .siteNav .siteLinks{gap:0}
 .siteNav .siteLinks a{padding:0 clamp(14px,2vw,30px);font-size:20px}
 .siteNav .siteLinks a,.siteNav .navCV,.siteFooter .footerName{font-family:Georgia,serif;font-weight:400}
-.siteNav .navCV{font-weight:700}
+.siteNav .navCV{font-size:20px;font-weight:700}
 .siteNav .siteLinks a+a{border-left:1px solid #9db9df}
 .siteNav .siteLinks a:is(.on,:hover){text-decoration:underline;text-underline-offset:7px}
 .siteNav .siteLinks a.on{font-style:italic}
 .siteNav:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:repeating-linear-gradient(120deg,#81a6dc 0 14px,transparent 14px 24px,#c3d9f6 24px 38px,transparent 38px 48px)}
 @media(max-width:850px){
- .siteNav .siteLinks a{font-size:17px}
+ .siteNav .siteLinks a,.siteNav .navCV{font-size:17px}
 }
 @media(max-width:750px){
  nav.siteNav{padding-inline:2vw}
