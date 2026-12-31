@@ -253,7 +253,8 @@ article.contact{display:block}
 .contactCard strong{font:normal clamp(20px,2vw,28px) Georgia,serif;margin-right:auto;color:#25477c;white-space:nowrap}
 .contactCard span{display:flex;align-items:center;gap:9px}
 .fb{background:#345fa4;color:white;display:inline-grid;place-items:end center;width:21px;height:21px;border-radius:50%;font:bold 20px/1 Arial}
-.phoneLinks a:last-child{border:1px solid #90aed8;padding:3px 8px;border-radius:20px;font-size:14px}
+.phoneLinks a:last-child{border:1px solid #90aed8;padding:3px 8px;border-radius:20px;font-size:14px;white-space:nowrap}
+.emailCard .phoneLinks a:first-child{overflow-wrap:anywhere}
 .contactCard:hover,.contactCard:focus-within{box-shadow:4px 6px #b1cef5;border-color:#527fbe}
 .phoneLinks a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
@@ -318,6 +319,8 @@ article.contact:after{content:"";display:block;height:7px;margin:34px 0 0;backgr
 }
 @media(max-width:480px){
  .contactCard{display:grid;grid-template-columns:36px 1fr;gap:3px 8px;font-size:13px}
+ .contactCard.emailCard{grid-template-columns:minmax(0,1fr)}
+ .emailCard .phoneLinks{justify-content:space-between}
  .channelIcon{grid-row:1/3}
  .contactCard strong{text-align:left}
  .contactCard>span:last-child[aria-hidden]{display:none}
