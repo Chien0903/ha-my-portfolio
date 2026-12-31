@@ -25,7 +25,7 @@ function Introduction(){
 }
 const sections=['','/experience','/skills','/education']
 function About({path}){
- const index=Math.max(0,sections.indexOf(path.slice(5)))
+ const index=Math.max(0,sections.indexOf(path.slice(5).split('/',2).join('/')))
  return <><header className="aboutHead"><svg className="flight" viewBox="0 0 150 56" aria-hidden="true"><path d="M3 35Q45 52 62 31C87 0 36 9 55 31Q76 52 118 18" stroke="#7196ca" strokeDasharray="4 4" strokeWidth="1.5" fill="none"/><path d="M110 12l35-9-15 29-5-12-8 3 2-6 19-11-21 9Z" fill="#537eb9"/></svg><h2>About me</h2><Postmark/></header>
  <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>{location.hash="about"+sections[i]}}>{t}</button>)}</div>
@@ -33,9 +33,10 @@ function About({path}){
 }
 const slugs=['account','snapchat','design','events']
 function projectDetails(path){
- const i=slugs.indexOf(path.split('/')[1])
- if(!path.startsWith('portfolio/')||i<0)return null
- return {index:i}
+ const match=path.match(/^(portfolio|about\/experience)\/([^/]+)$/)
+ if(!match)return null
+ const index=slugs.indexOf(match[2])
+ return index<0?null:{index,returnTo:'#'+match[1]}
 }
 function Portfolio(){
  const photos=[window.tvhPhoto,window.annPhoto,null,window.fps[0]]
@@ -82,7 +83,7 @@ function App(){
  const opening=useRef(page==="welcome")
  const [details,set]=useState(()=>projectDetails(route()))
  function close(){
-  if(projectDetails(path))location.replace('#portfolio')
+  if(details?.returnTo)location.replace(details.returnTo)
   else set(null)
  }
  useEffect(()=>{

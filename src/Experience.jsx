@@ -28,5 +28,5 @@ export default function Experience(){
 }
 
 function Job({slug,children}){
- return slug?<a className="job" href={'#portfolio/'+slug}>{children}</a>:<div className="job">{children}</div>
+ return slug?<a className="job" href={'#about/experience/'+slug}>{children}</a>:<div className="job">{children}</div>
 }
