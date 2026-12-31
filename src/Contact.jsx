@@ -32,10 +32,10 @@ export default function Contact({email}){
  return <>
  <div className="contactLayout">
   <div className="seal">
-   <h2 aria-label="Contact information">
+   <h2 aria-label="Nice to meet you. Get in touch.">
     <svg viewBox="0 0 300 300" aria-hidden="true">
      <defs><path id="ring" d="M150 150m-121 0a121 121 0 1 1 242 0a121 121 0 1 1 -242 0"/></defs>
-     <text><textPath href="#ring" textLength="754" lengthAdjust="spacing">CONTACT ✧ INFORMATION ✧ </textPath></text>
+     <text><textPath href="#ring" textLength="740" lengthAdjust="spacing">NICE TO MEET YOU ✦ GET IN TOUCH ✦</textPath></text>
     </svg>
    </h2>
    <p>Let’s<br/>connect</p>
