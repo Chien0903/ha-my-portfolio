@@ -24,7 +24,14 @@ export function Postmark(){
 }
 function ChannelIcon({type}){
  return <svg className="channelIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
- {type==='profile'?<><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></>:type==='phone'?<path d="M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v3q0 3-3 3C10 21 3 14 3 6q0-3 3-3Z"/>:<><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></>}
+ {type==='profile'?<><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></>:type==='phone'?<path d="M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v3q0 3-3 3C10 21 3 14 3 6q0-3 3-3Z"/>:
+ <g stroke="none">
+  <path fill="#4285f4" d="M1 9l5 3.75V21H3a2 2 0 0 1-2-2Z"/>
+  <path fill="#34a853" d="M23 9l-5 3.75V21h3a2 2 0 0 0 2-2Z"/>
+  <path fill="#ea4335" d="M6 5l6 4.5L18 5v7.75l-6 4.5-6-4.5Z"/>
+  <path fill="#c5221f" d="M1 9V6a2.5 2.5 0 0 1 4-1.75L6 5v7.75Z"/>
+  <path fill="#fbbc04" d="M23 9V6a2.5 2.5 0 0 0-4-1.75L18 5v7.75Z"/>
+ </g>}
  </svg>
 }
 
@@ -52,7 +59,9 @@ export default function Contact({email}){
     <ChannelIcon type="phone"/><strong>Phone / Zalo</strong>
     <span className="phoneLinks"><a href={'tel:+84'+phone.slice(1)}>{phone}</a><a href={'https://zalo.me/'+phone} target="_blank" rel="noopener noreferrer">Zalo ↗</a></span>
    </div>
-   <a className="contactCard" href={'mailto:'+email}><ChannelIcon type="mail"/><strong>Email</strong><span>{email}</span><span aria-hidden="true">↗</span></a>
+   <a className="contactCard" href={'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)} target="_blank" rel="noopener noreferrer">
+    <ChannelIcon type="gmail"/><strong>Gmail</strong><span>{email}</span><span aria-hidden="true">↗</span>
+   </a>
   </div>
  </div></>
 }
