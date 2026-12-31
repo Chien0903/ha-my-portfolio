@@ -60,7 +60,7 @@ export default function Contact({email}){
     <span className="phoneLinks"><a href={'tel:+84'+phone.slice(1)}>{phone}</a><a href={'https://zalo.me/'+phone} target="_blank" rel="noopener noreferrer">Zalo ↗</a></span>
    </div>
    <a className="contactCard" href={'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)} target="_blank" rel="noopener noreferrer">
-    <ChannelIcon type="gmail"/><strong>Gmail</strong><span>{email}</span><span aria-hidden="true">↗</span>
+    <ChannelIcon type="gmail"/><strong>Email</strong><span>{email}</span><span aria-hidden="true">↗</span>
    </a>
   </div>
  </div></>
