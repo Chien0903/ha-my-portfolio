@@ -56,7 +56,7 @@ export default function Contact({email}){
     <strong>Email</strong>
     <span className="phoneLinks">
      <a href={'mailto:'+email}>{email}</a>
-     <a href={'https://mail.google.com/mail/u/0/?tf=cm&to='+encodeURIComponent(email)+'#inbox'} target="_blank" rel="noopener noreferrer">Gmail ↗</a>
+     <a href="https://mail.google.com/mail/u/0/#inbox?compose=new" target="_blank" rel="noopener noreferrer">Email ↗</a>
     </span>
    </div>
   </div>
