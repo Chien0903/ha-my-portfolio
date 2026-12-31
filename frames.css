@@ -339,7 +339,6 @@ article.home,article.portfolio{background:radial-gradient(#769bd51c .8px,transpa
 .about .tabs,.about:has(.timeline) .tabs{margin:12px auto 20px}
 .about .profile{border-top:1px dashed #a4bfe7;padding-top:20px}
 .about .timeline{max-width:880px}
-.about .skillsTitle{max-width:880px;margin:24px auto 16px;padding-top:18px;border-top:1px dashed #a4bfe7;text-align:center;color:var(--blue);font:normal 26px/1.2 Georgia,serif}
 .about .skillGroups{margin-block:6px 2px}
 .about .education{padding:0}
 .profile .portrait{border:6px solid white;box-shadow:0 0 0 1px #a9c2e4,4px 5px #d4e3f9}

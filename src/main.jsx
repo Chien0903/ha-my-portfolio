@@ -23,18 +23,13 @@ function Introduction(){
   {text.trim().split('\n').map((line,i)=><p key={i}>{line.split('**').map((part,j)=>j%2?<strong key={j} className={part==='Nguyen Thi Ha My'?'profileName':undefined}>{part}</strong>:part)}</p>)}
  </section>
 }
-const sections=['','/experience','/education']
+const sections=['','/experience','/skills','/education']
 function About({path}){
- const section=path.split('/')[1]
- const index=section==='skills'?1:Math.max(0,sections.indexOf('/'+section))
+ const index=Math.max(0,sections.indexOf(path.slice(5).split('/',2).join('/')))
  return <><header className="aboutHead"><svg className="flight" viewBox="0 0 150 56" aria-hidden="true"><path d="M3 35Q45 52 62 31C87 0 36 9 55 31Q76 52 118 18" stroke="#7196ca" strokeDasharray="4 4" strokeWidth="1.5" fill="none"/><path d="M110 12l35-9-15 29-5-12-8 3 2-6 19-11-21 9Z" fill="#537eb9"/></svg><h2>About me</h2><Postmark/></header>
- <div className="tabs">{['Introduction','Experience & Skills','Education & Tools'].map((t,i)=>
+ <div className="tabs">{['Introduction','Experience','Skills','Education & Tools'].map((t,i)=>
  <button key={t} className={index===i?'on':''} onClick={()=>{location.hash="about"+sections[i]}}>{t}</button>)}</div>
- <div key={index} className="profile">
-  {index===0&&<><Frame id="about" label="About me" shape="portrait"/><Introduction/></>}
-  {index===1&&<><Experience/><h3 className="skillsTitle">Skills</h3><Skills/></>}
-  {index===2&&<Education/>}
- </div></>
+ <div key={index} className="profile">{index===0&&<Frame id="about" label="About me" shape="portrait"/>}{index===0?<Introduction/>:index===1?<Experience/>:index===2?<Skills/>:<Education/>}</div></>
 }
 const slugs=['account','snapchat','design','events']
 function projectDetails(path){
